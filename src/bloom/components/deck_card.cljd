@@ -1,0 +1,20 @@
+(ns bloom.components.deck-card
+  (:require ["package:flutter/material.dart" :as m]
+            [bloom.ui.typography :as type]
+            [bloom.components.progress-ring :as ring]))
+(defn deck-card [{:keys [deck progress due-count on-open]}]
+  (m/Card
+   .child (m/InkWell
+           .onTap on-open
+           .borderRadius (m/BorderRadius.circular 28)
+           .child (m/Padding
+                   .padding (m/EdgeInsets.all 20)
+                   .child (m/Row
+                           .children [(ring/progress-ring {:value progress})
+                                      (m/SizedBox .width 16)
+                                      (m/Expanded
+                                       .child (m/Column
+                                               .crossAxisAlignment m/CrossAxisAlignment.start
+                                               .children [(type/title (:deck/title deck))
+                                                          (type/caption (:deck/subtitle deck))
+                                                          (type/caption (str due-count " due today"))]))])))))

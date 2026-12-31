@@ -1,0 +1,8 @@
+(ns bloom.schema.program)
+(defn validate [program]
+  (let [errors (cond-> []
+                 (not (keyword? (:program/id program))) (conj ":program/id must be a keyword")
+                 (not (int? (:program/version program))) (conj ":program/version must be an int")
+                 (empty? (:routes program)) (conj ":routes must be non-empty")
+                 (empty? (:screens program)) (conj ":screens must be non-empty"))]
+    {:valid? (empty? errors) :errors errors}))

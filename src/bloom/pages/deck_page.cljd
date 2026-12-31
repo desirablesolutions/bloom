@@ -1,0 +1,7 @@
+(ns bloom.pages.deck-page
+  "Pages compose components and read via hooks. They never mutate data."
+  (:require [bloom.layouts.mobile-shell :as layout]
+            [bloom.hooks.subscriptions :as subs]))
+(defn page [props]
+  (layout/mobile-shell
+   {:title "Deck" :body (:body props) :selected 0 :on-nav (:on-nav props)}))

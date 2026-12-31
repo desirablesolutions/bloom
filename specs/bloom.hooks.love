@@ -1,0 +1,17 @@
+@Namespace bloom.hooks
+
+[#module hooks
+ [:role ::SubscriptionsAndEffects]
+ [:depends-on [bloom.events bloom.data bloom.lib]]
+ [:props {:sub/id keyword? :query vector?}]
+ [:schema {:sub/id :keyword}]
+ [:data {:subs [[:sub/decks] [:sub/deck] [:sub/study-queue] [:sub/current-study-item]]}]
+
+ [#goal reactive-reads
+  [@::rules:always [subscriptions-are-pure] [effects-at-edge]]
+  [@::rules:never [subscriptions-perform-io]]]
+
+ [:jobs
+  [[:job :hooks-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

@@ -1,0 +1,11 @@
+{:frame/id :directions
+ :frame/title "Getting around"
+ :frame/deck :spanish-basics
+ :frame/elements
+  [{:fe/id :left :label "Left" :target "Izquierda" :lexical-unit "izquierda"}
+   {:fe/id :right :label "Right" :target "Derecha" :lexical-unit "derecha"}
+   {:fe/id :near :label "Near" :target "Cerca" :lexical-unit "cerca"}
+   {:fe/id :far :label "Far" :target "Lejos" :lexical-unit "lejos"}]
+ :frame/items
+  [{:item/id :dir-1 :item/frame :directions :item/bloom :remember :item/prompt "How do you say 'Left'?" :item/answer "Izquierda" :item/choices ["Derecha" "Izquierda" "Cerca" "Lejos"]}
+   {:item/id :dir-2 :item/frame :directions :item/bloom :understand :item/prompt "'Está cerca' means it is…" :item/answer "Near" :item/choices ["Far" "Near" "Left" "Closed"]}]}

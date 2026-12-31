@@ -1,0 +1,5 @@
+(ns bloom.lib.hash
+  (:require ["package:crypto/crypto.dart" :as crypto]
+            ["dart:convert" :as convert]))
+(defn sha256-hex [s]
+  (.toString (crypto/sha256.convert (convert/utf8.encode s))))

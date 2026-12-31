@@ -1,0 +1,7 @@
+(ns bloom.pages.quiz-page
+  "Pages compose components and read via hooks. They never mutate data."
+  (:require [bloom.layouts.focus-layout :as layout]
+            [bloom.hooks.subscriptions :as subs]))
+(defn page [props]
+  (layout/focus-layout
+   {:title "Quiz" :body (:body props) :selected 0 :on-nav (:on-nav props)}))

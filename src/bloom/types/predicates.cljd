@@ -1,0 +1,3 @@
+(ns bloom.types.predicates)
+(defn non-empty-string? [x] (and (string? x) (pos? (count x))))
+(defn probability? [x] (and (number? x) (<= 0 x 1)))

@@ -1,0 +1,6 @@
+(ns bloom.ui.typography
+  (:require ["package:flutter/material.dart" :as m]))
+(defn display [s] (m/Text s .style (m/TextStyle .fontFamily "Baloo2" .fontSize 34 .fontWeight m/FontWeight.w800 .color (m/Color. 0xFF3D2C3E))))
+(defn title   [s] (m/Text s .style (m/TextStyle .fontSize 20 .fontWeight m/FontWeight.w800 .color (m/Color. 0xFF3D2C3E))))
+(defn body    [s] (m/Text s .style (m/TextStyle .fontSize 16 .color (m/Color. 0xFF3D2C3E))))
+(defn caption [s] (m/Text s .style (m/TextStyle .fontSize 13 .color (m/Color. 0xFF8A7A8E))))

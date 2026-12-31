@@ -1,0 +1,5 @@
+(ns bloom.hooks.subscriptions
+  (:require [re-dash.core :as rd]))
+(defn subscribe [query] @(rd/subscribe query))
+(defn decks [] (subscribe [:sub/decks]))
+(defn current-study-item [] (subscribe [:sub/current-study-item]))

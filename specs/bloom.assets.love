@@ -1,0 +1,17 @@
+@Namespace bloom.assets
+
+[#module assets
+ [:role ::StaticAssets]
+ [:depends-on []]
+ [:props {:asset/path string? :asset/hash string?}]
+ [:schema {:asset/path [:regex "^assets/"]}]
+ [:data {:assets [:fonts :images :packs :program :brand-marks :icon-set]}]
+
+ [#goal deterministic-assets
+  [@::rules:always [content-hashed-assets] [licenses-recorded]]
+  [@::rules:never [remote-fonts-at-runtime] [unlicensed-assets]]]
+
+ [:jobs
+  [[:job :assets-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

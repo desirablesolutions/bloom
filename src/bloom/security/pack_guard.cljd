@@ -1,0 +1,6 @@
+(ns bloom.security.pack-guard
+  (:require [bloom.schema.pack :as pack-schema]))
+(defn guard-manifest [manifest]
+  (let [{:keys [valid? errors]} (pack-schema/validate-manifest manifest)]
+    (when-not valid? (throw (ex-info "Invalid pack manifest" {:errors errors})))
+    manifest))

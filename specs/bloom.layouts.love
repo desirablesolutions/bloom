@@ -1,0 +1,17 @@
+@Namespace bloom.layouts
+
+[#module layouts
+ [:role ::Scaffolds]
+ [:depends-on [bloom.ui bloom.components]]
+ [:props {:layout/id keyword? :slots map?}]
+ [:schema {:layout/id #{:mobile-shell :focus}}]
+ [:data {:slots [:header :body :bottom-nav]}]
+
+ [#goal safe-mobile-shell
+  [@::rules:always [safe-area-respected] [bottom-nav-thumb-reachable]]
+  [@::rules:never [layout-business-logic]]]
+
+ [:jobs
+  [[:job :layouts-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

@@ -1,0 +1,4 @@
+(ns bloom.data.pack-reader-native
+  "Native adapter: read .bloompack bytes from the app bundle / documents dir.
+   Platform code lives here and in pack-reader-web, nowhere else.")
+(defn read-pack-bytes [asset-path] (throw (ex-info "wired in main via rootBundle" {:asset asset-path})))

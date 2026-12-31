@@ -1,0 +1,21 @@
+(ns bloom.data.learner-store
+  "P0 persistence: learner state as an EDN string in shared_preferences.
+   Files/SQLite only after the vertical slice proves itself."
+  (:require ["package:shared_preferences/shared_preferences.dart" :as prefs]
+            [bloom.lib.edn :as edn]
+            [bloom.schema.learner :as learner-schema]))
+
+(defn- key-for [deck-id] (str "bloom/learner/" (name deck-id)))
+
+(defn save! [learner]
+  (when (learner-schema/valid-learner? learner)
+    (-> (prefs/SharedPreferences.getInstance)
+        (.then (fn [p] (.setString p (key-for (:learner/deck-id learner))
+                                   (edn/write-edn learner)))))))
+
+(defn load-learner [deck-id]
+  (-> (prefs/SharedPreferences.getInstance)
+      (.then (fn [p]
+               (if-let [s (.getString p (key-for deck-id))]
+                 (edn/read-edn s)
+                 (learner-schema/empty-learner deck-id))))))

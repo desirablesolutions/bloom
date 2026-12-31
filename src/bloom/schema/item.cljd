@@ -1,0 +1,8 @@
+(ns bloom.schema.item
+  (:require [bloom.types.bloom :as bloom]))
+(defn valid-item? [item]
+  (and (keyword? (:item/id item))
+       (bloom/level? (:item/bloom item))
+       (string? (:item/prompt item))
+       (string? (:item/answer item))
+       (some #{(:item/answer item)} (:item/choices item))))

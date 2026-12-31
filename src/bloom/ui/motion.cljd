@@ -1,0 +1,4 @@
+(ns bloom.ui.motion)
+(def durations {:fast 180 :base 220 :slow 320})
+(def curves {:enter :ease-out-cubic :exit :ease-in-cubic :bounce :elastic-out})
+;; Confetti only on quiz completion. No streak guilt, no loss-framed copy.

@@ -1,0 +1,9 @@
+{:paths ["."]
+ :tasks {init    {:doc "Install deps"        :task (shell "clojure -M:cljd deps")}
+         compile {:doc "Compile ClojureDart" :task (shell "clojure -M:cljd compile")}
+         packs   {:doc "Build .bloompack files" :task (shell "python3 scripts/build-packs.py")}
+         web     {:doc "Build web"           :task (shell "flutter build web --release")}
+         linux   {:doc "Build Linux"         :task (shell "flutter build linux --release")}
+         ios     {:doc "Build iOS"           :task (shell "flutter build ios --release --no-codesign")}
+         test    {:doc "Run tests"           :task (shell "clojure -M:cljd test")}
+         all     {:doc "Packs + compile + web" :depends [packs compile web]}}}

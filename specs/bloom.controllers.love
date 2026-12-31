@@ -1,0 +1,17 @@
+@Namespace bloom.controllers
+
+[#module controllers
+ [:role ::Orchestration]
+ [:depends-on [bloom.events bloom.services bloom.data bloom.actions]]
+ [:props {:controller/id keyword? :events vector?}]
+ [:schema {:controller/id :keyword}]
+ [:data {:controllers [:bootstrap :study :quiz]}]
+
+ [#goal orchestrate-only
+  [@::rules:always [controllers-call-services] [controllers-return-db-and-effects]]
+  [@::rules:never [controllers-render-ui] [controllers-contain-domain-rules]]]
+
+ [:jobs
+  [[:job :controllers-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

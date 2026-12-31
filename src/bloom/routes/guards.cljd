@@ -1,0 +1,6 @@
+(ns bloom.routes.guards)
+(defn guard [route db]
+  (cond
+    (and (= :study (:route/id route)) (empty? (get-in db [:study :queue])))
+    {:redirect :home :reason "empty study queue"}
+    :else {:allow true}))

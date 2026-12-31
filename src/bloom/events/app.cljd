@@ -1,0 +1,13 @@
+(ns bloom.events.app
+  "re-dash registrations. register! is called from main — never at root,
+   or Dart tree shaking may drop these handlers."
+  (:require [re-dash.core :as rd]
+            [bloom.controllers.bootstrap :as bootstrap]))
+
+(defn register! []
+  (rd/reg-event-fx :event/app-boot
+    (fn [{:keys [db]} [_ pack-bytes]] (bootstrap/boot db pack-bytes)))
+  (rd/reg-event-db :event/nav
+    (fn [db [_ route]] (assoc db :route route)))
+  (rd/reg-sub :sub/decks (fn [db _] (:decks db)))
+  (rd/reg-sub :sub/route (fn [db _] (:route db))))

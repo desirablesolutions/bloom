@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom 🌸 — FrameNet × Bloom taxonomy</title>
+<meta name="description" content="A bubbly, mobile-first learning app: FrameNet frames on one axis, Bloom's taxonomy on the other, FSRS scheduling, local-first EDN packs.">
+<link rel="icon" href="favicon.ico?v=0.5.0" sizes="any">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest?v=0.5.0">
+<meta name="theme-color" content="#FF8FAB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka:wght@500;700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@400;700;800;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7FB;--surface:#fff;--primary:#FF8FAB;--primary-d:#F15D8A;--mint:#B8E0D2;--peach:#FFD6A5;--ink:#3D2C3E;--muted:#8A7A8E;--line:#FFE5EC;--r:28px;--shadow:0 10px 30px rgba(241,93,138,.14)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#FFE5EC,transparent),radial-gradient(700px 500px at -10% 20%,#E3F4EE,transparent),var(--bg);color:var(--ink)}
+h1,h2,h3,.display{font-family:"Baloo 2",Nunito,sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:20px 18px 110px}
+@media(min-width:900px){.wrap{max-width:980px}.deck-grid{grid-template-columns:repeat(3,1fr)!important}.hero h1{font-size:64px!important}}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:6px 2px}
+.logo{font-family:"Baloo 2";font-size:30px;font-weight:800}.logo span{color:var(--primary-d)}
+.chip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px}
+.hero{text-align:left;padding:18px 4px 8px}
+.hero h1{font-size:44px;line-height:1.02;margin:6px 0}
+.hero p{color:var(--muted);font-weight:700;margin:4px 0 14px;font-size:17px}
+.ladder{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.pill{border-radius:999px;padding:6px 13px;font-weight:900;font-size:12.5px;color:var(--ink)}
+.search{width:100%;border:2px solid var(--line);background:#fff;border-radius:999px;padding:15px 20px;font:inherit;font-weight:700;outline:none;margin:14px 0 18px}
+.search:focus{border-color:var(--primary)}
+.deck-grid{display:grid;gap:16px}
+.card{background:var(--surface);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);border:2px solid #fff}
+.deck{cursor:pointer;transition:transform .18s}.deck:hover{transform:translateY(-3px) scale(1.01)}
+.deck .emoji{font-size:38px}.deck h3{margin:8px 0 2px;font-size:23px}
+.deck p{color:var(--muted);font-weight:700;margin:2px 0 12px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:900}
+.meta span{background:var(--bg);border-radius:999px;padding:5px 11px}
+.row{display:flex;align-items:center;gap:14px}.grow{flex:1}
+.ring{width:58px;height:58px;flex:none}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:900;border-radius:999px;min-height:52px;padding:13px 24px;background:var(--primary);color:#fff;font-size:16px;transition:transform .15s,background .15s}
+.btn:hover{background:var(--primary-d);transform:translateY(-1px)}
+.btn.secondary{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.mint{background:var(--mint);color:var(--ink)}.btn.peach{background:var(--peach);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.btnrow .btn{flex:1}
+.framechips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.framechip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:900;cursor:pointer;font:inherit}
+.framechip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:13px 4px;border-bottom:2px dashed var(--line);font-weight:700}
+.item small{color:var(--muted);font-weight:800}
+.study-card{text-align:center;padding:34px 22px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.prompt{font-size:27px;font-weight:900;line-height:1.25}
+.answer{font-family:"Baloo 2";font-size:42px;color:var(--primary-d)}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}
+.grade{border:0;cursor:pointer;font:inherit;font-weight:900;border-radius:22px;padding:15px 4px;min-height:64px}
+.grade small{display:block;font-weight:800;opacity:.65;font-size:11.5px}
+.progressbar{height:14px;background:var(--line);border-radius:999px;overflow:hidden;margin:14px 0}
+.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--peach));border-radius:999px;transition:width .3s}
+.choice{display:block;width:100%;text-align:left;margin:0 0 11px;background:#fff;border:2px solid var(--line);border-radius:24px;padding:17px 20px;font:inherit;font-weight:900;font-size:17px;cursor:pointer;min-height:58px}
+.choice.correct{background:#DFF5EA;border-color:#7BC8A4}.choice.wrong{background:#FFE1E1;border-color:#FF9E9E}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:24px;padding:19px 12px;font:inherit;font-weight:900;font-size:16.5px;cursor:pointer;min-height:66px;transition:all .22s}
+.tile.sel{background:var(--peach);border-color:#FFBE78;transform:scale(1.03)}
+.tile.matched{opacity:0;transform:scale(.8);pointer-events:none}
+.tile.miss{background:#FFE1E1}
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border:2px solid var(--line);border-radius:999px;padding:7px;display:flex;gap:4px;box-shadow:var(--shadow);z-index:10}
+nav.bottom button{border:0;background:transparent;font:inherit;font-weight:900;padding:11px 19px;border-radius:999px;cursor:pointer;color:var(--muted)}
+nav.bottom button.on{background:var(--primary);color:#fff}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:20px;padding:14px 17px;font:inherit;font-weight:700;outline:none;background:#fff;margin:6px 0 14px}
+label{font-weight:900;font-size:14px}
+pre{background:#2B1E2E;color:#FFD6E8;border-radius:22px;padding:18px;overflow:auto;font-size:12.5px;line-height:1.55}
+.mastery{display:grid;gap:9px;margin:12px 0}
+.mastery .m{display:grid;grid-template-columns:104px 1fr 44px;align-items:center;gap:10px;font-weight:900;font-size:13.5px}
+.mastery .bar{height:13px;background:var(--line);border-radius:999px;overflow:hidden}
+.mastery .bar i{display:block;height:100%;border-radius:999px}
+.back{background:none;border:0;font:inherit;font-weight:900;cursor:pointer;color:var(--primary-d);padding:8px 0;font-size:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:#fff;font-weight:900;border-radius:999px;padding:13px 22px;box-shadow:var(--shadow);z-index:20;animation:pop .25s}
+@keyframes pop{from{transform:translateX(-50%) scale(.85);opacity:0}}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+.empty{text-align:center;padding:44px 20px;color:var(--muted);font-weight:800}
+.big{font-size:58px}
+footer{color:var(--muted);font-weight:700;text-align:center;padding:26px 10px 6px;font-size:13.5px}
+
+.flip{perspective:1200px;cursor:pointer}
+.flip-inner{position:relative;transition:transform .45s cubic-bezier(.2,.7,.3,1.2);transform-style:preserve-3d;min-height:300px}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px 22px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.selcard{position:relative}
+.selcard input[type=checkbox]{width:26px;height:26px;accent-color:#F15D8A;flex:none;cursor:pointer}
+.item.picked{background:#FFF0F5;border-radius:16px}
+.choice.picked{background:#FFE5EC;border-color:var(--primary)}
+.choice .box{display:inline-block;width:24px;height:24px;border:3px solid var(--line);border-radius:8px;vertical-align:-6px;margin-right:12px;text-align:center;line-height:20px;font-size:15px;color:#fff}
+.choice.picked .box{background:var(--primary-d);border-color:var(--primary-d)}
+.drop{border:3px dashed var(--primary);border-radius:28px;padding:34px 20px;text-align:center;background:#fff;font-weight:800;color:var(--muted)}
+.drop.over{background:#FFE5EC;color:var(--ink)}
+.maplink{display:flex;justify-content:space-between;padding:14px 6px;border-bottom:2px dashed var(--line);font-weight:800;color:var(--ink);text-decoration:none}
+.maplink small{color:var(--muted)}
+.star{background:none;border:0;font-size:22px;cursor:pointer;padding:4px}
+.kbd{background:var(--bg);border:2px solid var(--line);border-bottom-width:4px;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:900}
+
+/* v0.5.0 — spacing: cards/widgets never touch */
+.wrap>*{margin-bottom:16px}.card{margin-bottom:16px}.deck-grid .card{margin-bottom:0}
+.btnrow{margin:14px 0}.framechips{margin:16px 0}.item{margin:2px 0}
+.choice{margin-bottom:12px}.tiles{gap:12px}.mastery{gap:11px}
+/* snazzy */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap>*{animation:fadeUp .38s cubic-bezier(.2,.7,.3,1) both}
+.wrap>*:nth-child(2){animation-delay:.05s}.wrap>*:nth-child(3){animation-delay:.1s}
+.wrap>*:nth-child(4){animation-delay:.15s}.wrap>*:nth-child(5){animation-delay:.2s}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(241,93,138,.2)}
+.hero h1{background:linear-gradient(92deg,var(--ink) 30%,var(--primary-d) 75%,#FFB35C);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+ transform:translateX(-120%);transition:transform .5s}
+.btn:hover::after{transform:translateX(120%)}
+body.reduce-motion *{animation:none!important;transition:none!important}
+/* bottom nav: fits any phone, 5 visible, touch-scroll for the rest */
+nav.bottom{width:min(96vw,540px);max-width:96vw;overflow-x:auto;overflow-y:hidden;
+ scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+ justify-content:flex-start;padding:6px}
+nav.bottom::-webkit-scrollbar{display:none}
+nav.bottom button{flex:0 0 calc(20% - 4px);scroll-snap-align:start;padding:9px 2px;
+ font-size:12.5px;line-height:1.25;white-space:nowrap;border-radius:999px}
+nav.bottom button .ic{display:block;font-size:19px;line-height:1.15}
+nav.bottom .fade-edge{position:sticky;right:0;flex:0 0 18px;align-self:stretch;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));pointer-events:none}
+/* top header bar + dropdowns */
+.topbar{position:sticky;top:10px;z-index:15;display:flex;align-items:center;gap:10px;
+ background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);
+ border:2px solid var(--line);border-radius:999px;padding:7px 10px 7px 14px;box-shadow:var(--shadow)}
+.topbar .logo{font-size:21px;display:flex;align-items:center;gap:8px}
+.topbar .spacer{flex:1}
+.iconbtn{border:2px solid var(--line);background:var(--surface);color:var(--ink);width:44px;height:44px;
+ border-radius:50%;font-size:19px;cursor:pointer;flex:none}
+.avatar{border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;flex:none;color:#fff;
+ font:inherit;font-weight:900;font-size:18px;background:linear-gradient(135deg,var(--primary),#FFB35C)}
+.menu{position:absolute;top:64px;right:0;background:var(--surface);border:2px solid var(--line);
+ border-radius:24px;box-shadow:var(--shadow);padding:10px;min-width:230px;z-index:25;animation:fadeUp .22s both}
+.menu button,.menu a{display:flex;width:100%;gap:10px;align-items:center;background:none;border:0;
+ font:inherit;font-weight:800;color:var(--ink);text-decoration:none;padding:12px 14px;border-radius:16px;cursor:pointer;text-align:left}
+.menu button:hover,.menu a:hover{background:var(--bg)}
+.swatches{display:flex;gap:9px;padding:8px 12px;flex-wrap:wrap}
+.swatch{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);cursor:pointer;padding:0}
+.swatch.on{border-color:var(--ink);transform:scale(1.12)}
+.menu label{padding:8px 12px 2px;display:block}
+.menu select{margin:4px 12px 10px;width:calc(100% - 24px);font:inherit;font-weight:800;
+ border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--surface);color:var(--ink)}
+/* dark mode + palettes via variables */
+body.dark{--bg:#221826;--surface:#322338;--ink:#FFF3F8;--muted:#C9B3CC;--line:#4A3550;
+ background:radial-gradient(900px 500px at 85% -10%,#3D2440,transparent),radial-gradient(700px 500px at -10% 20%,#1E332E,transparent),var(--bg)}
+body.dark .choice,body.dark .tile,body.dark .framechip,body.dark .search,body.dark input[type=text],
+body.dark textarea,body.dark .drop{background:var(--surface);color:var(--ink)}
+body.dark .btn.secondary{background:var(--surface);color:var(--ink)}
+body.dark .meta span{background:var(--bg)}
+body.dark nav.bottom{background:rgba(50,35,56,.94)}
+body.dark nav.bottom .fade-edge{background:linear-gradient(90deg,transparent,rgba(50,35,56,.95))}
+body.dark .item.picked{background:#452B44}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.statgrid .card{text-align:center;margin-bottom:0}
+.statgrid .num{font-family:"Baloo 2";font-size:38px;color:var(--primary-d)}
+.badgegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.badge-card{text-align:center;opacity:.45}.badge-card.earned{opacity:1}
+.badge-card .big{font-size:44px}
+.switchrow{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;
+ border-bottom:2px dashed var(--line);font-weight:800;gap:12px}
+.switchrow input[type=checkbox]{width:28px;height:28px;accent-color:#F15D8A;flex:none}
+.switchrow select,.switchrow input[type=number]{font:inherit;font-weight:800;border:2px solid var(--line);
+ border-radius:14px;padding:9px;background:var(--surface);color:var(--ink);width:110px}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap" id="app"><div class="empty"><div class="big">🌱</div>Loading packs…</div></div>
+<nav class="bottom" id="nav"></nav>
+<script>
+"use strict";
+const BLOOM_VERSION="0.5.0";
+/* Stale-client guard: if the server has a newer build, reload once. */
+fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(v=>{
+  if(v.version!==BLOOM_VERSION && !sessionStorage.getItem("bloom-reloaded-"+v.version)){
+    sessionStorage.setItem("bloom-reloaded-"+v.version,"1");
+    location.replace(location.pathname+"?v="+v.version);
+  }}).catch(()=>{});
+/* Bloom web preview — a faithful static mirror of the Flutter+ClojureDart app.
+   Same EDN program shape, same seed packs, same FSRS-style scheduling policy,
+   local-first learner state (localStorage here, shared_preferences in app).
+   EDN is data, never code: descriptors are resolved through registries. */
+const PROGRAM = {
+  id: ":bloom/bootstrap", version: 1,
+  routes: [
+    {id:"home", path:"/", screen:"home", layout:"mobile-shell"},
+    {id:"deck", path:"/deck/:deck-id", screen:"deck", layout:"mobile-shell"},
+    {id:"study", path:"/study/:deck-id", screen:"study", layout:"focus"},
+    {id:"quiz", path:"/quiz/:deck-id", screen:"quiz", layout:"focus"},
+    {id:"match", path:"/match/:deck-id", screen:"match", layout:"focus"},
+    {id:"edit", path:"/edit/:deck-id", screen:"editor", layout:"mobile-shell"}],
+  screens: {
+    home:{title:"Bloom", subtitle:"Grow a little every day", body:[{type:"deck-grid"}]},
+    deck:{body:[{type:"deck-header"},{type:"frame-chip-row"},{type:"primary-cta",label:"Start study"}]},
+    study:{body:[{type:"study-card"}]}, quiz:{body:[{type:"quiz-card"}]},
+    match:{body:[{type:"match-board"}]}, editor:{body:[{type:"deck-editor"}]}}
+};
+const LEVELS = ["remember","understand","apply","analyze","evaluate","create"];
+const LEVEL_COLORS = {remember:"#FF8FAB",understand:"#FFB3C6",apply:"#FFD6A5",analyze:"#B8E0D2",evaluate:"#A2D2FF",create:"#CDB4DB"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+
+const THEMES={blush:{primary:"#FF8FAB",deep:"#F15D8A"},mint:{primary:"#5FBF9B",deep:"#2E8B6E"},
+ lilac:{primary:"#B79CFF",deep:"#7C5CD6"},peach:{primary:"#FFB35C",deep:"#E07B24"},
+ sky:{primary:"#6FC3FF",deep:"#2B7FD4"},rose:{primary:"#FF7A93",deep:"#D63D5E"}};
+const FONTS={nunito:"Nunito,system-ui,sans-serif",baloo:"'Baloo 2',Nunito,sans-serif",
+ fredoka:"Fredoka,Nunito,sans-serif",quicksand:"Quicksand,Nunito,sans-serif",
+ fraunces:"Fraunces,Georgia,serif"};
+let theme=JSON.parse(localStorage.getItem("bloom/theme")||'{"palette":"blush","font":"nunito","dark":false}');
+let prefs=JSON.parse(localStorage.getItem("bloom/prefs")||'{"sessionCap":20,"newCap":10,"confetti":true,"reduceMotion":false}');
+let profile=JSON.parse(localStorage.getItem("bloom/profile")||'{"name":"Arepo"}');
+function applyTheme(){
+  const t=THEMES[theme.palette]||THEMES.blush;
+  document.documentElement.style.setProperty("--primary",t.primary);
+  document.documentElement.style.setProperty("--primary-d",t.deep);
+  document.body.style.fontFamily=FONTS[theme.font]||FONTS.nunito;
+  document.body.classList.toggle("dark",!!theme.dark);
+  document.body.classList.toggle("reduce-motion",!!prefs.reduceMotion);
+  localStorage.setItem("bloom/theme",JSON.stringify(theme));
+  localStorage.setItem("bloom/prefs",JSON.stringify(prefs));
+  localStorage.setItem("bloom/profile",JSON.stringify(profile));
+}
+const markInline="<svg width=\"46\" height=\"46\" style=\"border-radius:24%;vertical-align:-12px\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><rect width=\"240\" height=\"240\" rx=\"58\" fill=\"#B8E0D2\"/><path d=\"M152 202 L152 152 C178 138 188 112 180 84 C172 54 146 38 118 45 C92 51 79 73 81 97 L68 113 C66 117 69 121 74 121 L81 121 C79 129 81 135 87 139 C85 149 91 157 101 159 L103 202 Z\" fill=\"#FF8FAB\"/><circle cx=\"104\" cy=\"102\" r=\"6\" fill=\"#3D2C3E\"/><path d=\"M128 52 C128 38 132 28 142 20\" fill=\"none\" stroke=\"#3D2C3E\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M142 20 C158 6 178 8 186 12 C182 28 166 38 148 34 C140 32 138 26 142 20 Z\" fill=\"#FFD6A5\"/><path d=\"M134 34 C122 22 106 22 98 26 C102 40 116 48 130 44 C136 42 138 38 134 34 Z\" fill=\"#7BC8A4\"/></svg>";
+let packs = [], state = {route:"home", deckId:null, frameId:null, query:""};
+let learner = JSON.parse(localStorage.getItem("bloom/learner") || "{}");
+let localDecks = JSON.parse(localStorage.getItem("bloom/local-decks") || "[]");
+const save = () => { localStorage.setItem("bloom/learner", JSON.stringify(learner));
+                     localStorage.setItem("bloom/local-decks", JSON.stringify(localDecks)); };
+const decks = () => [...packs, ...localDecks];
+const deck = id => decks().find(d => d.id === id);
+const itemsOf = d => d.frames.flatMap(f => f.items.map(i => ({...i, frame:f.id, frameTitle:f.title})));
+const cardOf = (deckId,itemId) => (learner[deckId]||{})[itemId];
+const now = () => Date.now();
+
+/* FSRS-flavoured scheduler (preview mirror of bloom.lib.fsrs + services.scheduler).
+   Stability/difficulty/retrievability with Again/Hard/Good/Easy ratings. */
+function gradeCard(deckId, item, rating){
+  learner[deckId] = learner[deckId] || {};
+  const c = learner[deckId][item.id] || {stability:0, difficulty:5, reps:0, mastery:{}};
+  const r = {again:1,hard:2,good:3,easy:4}[rating];
+  c.reps++;
+  c.difficulty = Math.min(10, Math.max(1, c.difficulty + (3-r)*0.35));
+  if(r===1){ c.stability = Math.max(0.05, c.stability*0.35); c.due = now()+10*60e3; }
+  else{
+    const base = c.stability || [0,0,0.6,1.4,3.2][r];
+    c.stability = base * [0,0,1.25,2.1,3.0][r] * (1 + (5-c.difficulty)*0.04);
+    c.due = now() + c.stability*86400e3;
+  }
+  const m = c.mastery[item.bloom] || 0;
+  c.mastery[item.bloom] = r>=3 ? m + 0.25*(1-m) : m*0.7;
+  c.lastRating = rating; c.gradedAt = new Date().toISOString();
+  learner[deckId][item.id] = c; save();
+  return c;
+}
+const dueLabel = c => { const d=(c.due-now())/86400e3;
+  return d<0.02 ? "in ~10 min" : d<1 ? "later today" : "in "+Math.round(d)+"d"; };
+function ladderRung(d){
+  /* The next Bloom level the learner is ready to climb to in this deck. */
+  const m=masteryOf(d);
+  for(const l of LEVELS) if(m[l]<0.6) return l;
+  return "create";
+}
+function buildQueue(d){
+  const items = itemsOf(d), cards = learner[d.id]||{}, rung = ladderRung(d);
+  const gap = i => { const c=cards[i.id]; const below=LEVELS[Math.max(0,LEVELS.indexOf(i.bloom)-1)];
+    const m=(c&&c.mastery)||{}; return Math.max(0,(m[below]??1)-(m[i.bloom]||0)); };
+  const score = i => (i.bloom===rung?2:0) + gap(i);
+  const due = items.filter(i => cards[i.id] && cards[i.id].due <= now()).sort((a,b)=>score(b)-score(a));
+  const fresh = items.filter(i => !cards[i.id]).sort((a,b)=>score(b)-score(a)).slice(0,prefs.newCap);
+  const rest = items.filter(i => cards[i.id] && cards[i.id].due > now())
+                    .sort((a,b)=>cards[a.id].due-cards[b.id].due);
+  return [...due, ...fresh, ...rest].slice(0,prefs.sessionCap);
+}
+function progressOf(d){ const items=itemsOf(d); if(!items.length) return 0;
+  return items.filter(i=>cardOf(d.id,i.id)).length/items.length; }
+function dueCount(d){ return itemsOf(d).filter(i=>{const c=cardOf(d.id,i.id);return !c||c.due<=now();}).length; }
+function masteryOf(d){ const out={}; LEVELS.forEach(l=>{ const vals=itemsOf(d).filter(i=>i.bloom===l)
+  .map(i=>(cardOf(d.id,i.id)||{mastery:{}}).mastery[l]).filter(v=>v!=null);
+  out[l]=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0; }); return out; }
+function ring(v,color){ const r=24,c=2*Math.PI*r;
+  return `<svg class="ring" viewBox="0 0 58 58"><circle cx="29" cy="29" r="${r}" fill="none" stroke="#FFE5EC" stroke-width="7"/>
+  <circle cx="29" cy="29" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"
+   stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v)}" transform="rotate(-90 29 29)"/>
+  <text x="29" y="34" text-anchor="middle" font-weight="900" font-size="13" fill="#3D2C3E">${Math.round(v*100)}%</text></svg>`; }
+function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),2600); }
+function confetti(){ if(!prefs.confetti) return; const cv=$("#confetti"),ctx=cv.getContext("2d");
+  cv.width=innerWidth; cv.height=innerHeight;
+  const ps=Array.from({length:130},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*0.4,
+    v:2+Math.random()*3.5,s:6+Math.random()*7,c:["#FF8FAB","#B8E0D2","#FFD6A5","#A2D2FF","#CDB4DB"][Math.floor(Math.random()*5)],
+    a:Math.random()*Math.PI}));
+  let t=0; (function tick(){ ctx.clearRect(0,0,cv.width,cv.height); t++;
+    ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.a+=0.03)*1.6;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.62);ctx.restore();});
+    if(t<170) requestAnimationFrame(tick); else ctx.clearRect(0,0,cv.width,cv.height); })(); }
+
+
+/* ---------- deck import: Quizlet / Anki / Brainscape / CSV / TSV / JSON / EDN ---------- */
+function parseDeckText(text){
+  text=text.replace(/^\uFEFF/,"").trim();
+  if(!text) return {cards:[],format:"empty"};
+  if(text.startsWith("{")||text.startsWith("[")){
+    try{ const j=JSON.parse(text);
+      const arr=Array.isArray(j)?j:(j.cards||j.items||j.terms||[]);
+      const cards=arr.map(c=>({front:c.front||c.term||c.prompt||c.question||"",
+                               back:c.back||c.definition||c.answer||""})).filter(c=>c.front&&c.back);
+      if(cards.length) return {cards,format:"JSON"};
+    }catch(e){}
+  }
+  if(text.includes(":item/prompt")){
+    const cards=[...text.matchAll(/:item\/prompt\s+"([^"]+)"[^}]*?:item\/answer\s+"([^"]+)"/g)]
+      .map(m=>({front:m[1],back:m[2]}));
+    if(cards.length) return {cards,format:"Bloom EDN"};
+  }
+  const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith("#"));
+  const splitCsv=l=>{const out=[];let cur="",q=false;
+    for(const ch of l){ if(ch==='"')q=!q; else if(ch===","&&!q){out.push(cur);cur="";} else cur+=ch; }
+    out.push(cur); return out.map(s=>s.trim().replace(/^"|"$/g,""));};
+  let format="text", cards=[];
+  for(const line of lines){
+    let parts=null;
+    if(line.includes("\t")){ parts=line.split("\t"); format="Quizlet/Anki TSV"; }
+    else if(line.includes("|")){ parts=line.split("|"); format="pipe"; }
+    else if(/^[^,]+,[^,]+/.test(line)&&splitCsv(line).length>=2){ parts=splitCsv(line); format="CSV"; }
+    else { const m=line.split(/\s[-–—:]\s/); if(m.length>=2){parts=m;format="term - definition";} }
+    if(parts&&parts.length>=2){
+      const front=parts[0].trim(), back=parts.slice(1).join(" ").trim();
+      if(front&&back&&!/^(term|front|question)$/i.test(front)) cards.push({front,back});
+    }
+  }
+  /* Quizlet copy-paste alternates term / definition lines with no separator */
+  if(!cards.length&&lines.length>=4&&lines.length%2===0){
+    for(let i=0;i<lines.length;i+=2) cards.push({front:lines[i],back:lines[i+1]});
+    format="Quizlet alternating lines";
+  }
+  return {cards,format};
+}
+function importDeck(title,cards,source){
+  const id=(title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"imported")+"-"+Date.now().toString(36);
+  const answers=cards.map(c=>c.back);
+  const items=cards.map((c,i)=>({id:id+"-"+i,bloom:"remember",prompt:c.front,answer:c.back,
+    choices:shuffle([...new Set([c.back,...shuffle(answers.filter(a=>a!==c.back)).slice(0,3)])])}));
+  localDecks.push({id,title,sub:"Imported from "+source,emoji:"📥",accent:"#A2D2FF",local:true,
+    frames:[{id:"imported",title:source+" import",
+             fes:items.slice(0,4).map(i=>({id:i.id,label:i.prompt.slice(0,28),target:i.answer})),items}]});
+  save(); return id;
+}
+let starred=JSON.parse(localStorage.getItem("bloom/starred")||"[]");
+const toggleStar=id=>{starred=starred.includes(id)?starred.filter(x=>x!==id):[...starred,id];
+  localStorage.setItem("bloom/starred",JSON.stringify(starred));};
+
+/* ---------- screens (rendered from PROGRAM descriptors via registry) ---------- */
+const Screens = {
+home(){
+  const q = state.query.toLowerCase();
+  const list = decks().filter(d => !q || (d.title+" "+d.sub).toLowerCase().includes(q));
+  const totalDue = decks().reduce((a,d)=>a+dueCount(d),0);
+  return `
+  <section class="hero"><h1>Grow a little<br>every day</h1>
+    <p>FrameNet frames on one axis, Bloom's taxonomy on the other.<br>Local-first · FSRS scheduling · EDN packs</p>
+    <div class="ladder">${LEVELS.map(l=>`<span class="pill" style="background:${LEVEL_COLORS[l]}">${l}</span>`).join("")}</div>
+  </section>
+  ${(()=>{const best=[...decks()].sort((a,b)=>dueCount(b)-dueCount(a))[0];
+   return best&&dueCount(best)?`<button class="btn" data-open="${best.id}" style="width:100%;margin-top:8px">▶ Continue: ${esc(best.title)} · ${dueCount(best)} due</button>`:"";})()}
+  <input class="search" id="q" type="text" placeholder="Search decks…" value="${esc(state.query)}">
+  <div class="deck-grid">${list.map(d=>`
+    <article class="card deck" data-open="${d.id}">
+      <div class="row"><div class="grow"><div class="emoji">${d.emoji||"🌼"}</div>
+      <h3>${esc(d.title)}</h3><p>${esc(d.sub||"")}</p></div>${ring(progressOf(d), d.accent||"#FF8FAB")}</div>
+      <div class="meta"><span>${d.frames.length} frames</span><span>${itemsOf(d).length} items</span>
+      <span>${dueCount(d)} due</span>${d.local?'<span>your deck · EDN</span>':""}</div>
+    </article>`).join("") || `<div class="card empty"><div class="big">🔍</div>No decks match “${esc(state.query)}”.</div>`}
+  </div>
+  <footer>Bloom bootstrap preview — same program &amp; packs as the Flutter + ClojureDart app.<br>
+  No server · no auth · no telemetry · EDN is data, never code.</footer>`;
+},
+deck(){
+  const d = deck(state.deckId); if(!d) return Screens.home();
+  const frames = state.frameId ? d.frames.filter(f=>f.id===state.frameId) : d.frames;
+  const mastery = masteryOf(d);
+  return `<button class="back" data-go="home">← All decks</button>
+  <div class="card"><div class="row"><div class="grow"><div class="emoji" style="font-size:42px">${d.emoji||"🌼"}</div>
+    <h1 style="margin:6px 0 2px;font-size:34px">${esc(d.title)}</h1><p style="color:var(--muted);font-weight:700;margin:0">${esc(d.sub||"")}</p></div>
+    ${ring(progressOf(d), d.accent||"#FF8FAB")}</div>
+    <div class="btnrow"><button class="btn" data-go="learn">🎓 Learn</button>
+    <button class="btn mint" data-go="flashcards">🃏 Flashcards</button>
+    <button class="btn peach" data-go="quiz">Quiz</button></div>
+    <div class="btnrow"><button class="btn secondary" data-go="study">▶ Study (FSRS)</button>
+    <button class="btn secondary" data-go="match">Match</button>
+    <button class="btn secondary" id="sel-all">Select cards</button></div>
+    ${state.selecting?`<div class="card" style="background:#FFF0F5"><b>${(state.selected||[]).length} selected</b>
+      <div class="btnrow"><button class="btn" id="sel-study" ${(state.selected||[]).length?"":"disabled"}>Study selected</button>
+      <button class="btn secondary" id="sel-none">Clear</button>
+      <button class="btn secondary" id="sel-done">Done</button></div></div>`:""}
+    <div class="meta"><span>${dueCount(d)} due</span><span>${itemsOf(d).length} items</span>
+    <span>pack :${d.id}</span></div>
+    <h3 style="margin:20px 0 4px">Bloom mastery</h3>
+    <div class="mastery">${LEVELS.map(l=>`<div class="m"><span>${l}</span>
+      <span class="bar"><i style="width:${Math.round(mastery[l]*100)}%;background:${LEVEL_COLORS[l]}"></i></span>
+      <span>${Math.round(mastery[l]*100)}%</span></div>`).join("")}</div>
+  </div>
+  ${(()=>{const days=[...Array(7)].map((_,k)=>itemsOf(d).filter(i=>{const c=cardOf(d.id,i.id);
+     return c&&c.due>now()+k*86400e3&&c.due<=now()+(k+1)*86400e3;}).length);
+   const max=Math.max(1,...days);
+   return `<div class="card" style="margin-top:14px"><h3 style="margin:2px 0 10px">Due forecast · next 7 days</h3>
+   <div style="display:flex;gap:8px;align-items:flex-end;height:74px">${days.map((n,k)=>
+     `<div style="flex:1;text-align:center"><div style="background:var(--primary);border-radius:12px 12px 6px 6px;height:${8+n/max*46}px;opacity:${k?0.55:1}"></div>
+      <small style="font-weight:900;color:var(--muted)">${["today","+1","+2","+3","+4","+5","+6"][k]}<br>${n}</small></div>`).join("")}</div></div>`;})()}
+  <div class="framechips"><button class="framechip ${!state.frameId?"on":""}" data-frame="">All frames</button>
+    ${d.frames.map(f=>`<button class="framechip ${state.frameId===f.id?"on":""}" data-frame="${f.id}">${esc(f.title)}</button>`).join("")}</div>
+  ${frames.map(f=>`<div class="card" style="margin-bottom:14px"><h3 style="margin:2px 0 4px">${esc(f.title)}</h3>
+    <div class="meta" style="margin-bottom:8px">${f.fes.map(fe=>`<span title="${esc(fe.target)}">${esc(fe.label)} → ${esc(fe.target)}</span>`).join("")}</div>
+    ${f.items.map(i=>{const c=cardOf(d.id,i.id);const picked=(state.selected||[]).includes(i.id);
+      return `<div class="item selcard ${picked?"picked":""}">
+      ${state.selecting?`<input type="checkbox" data-select="${i.id}" ${picked?"checked":""}>`:""}
+      <span class="grow">${esc(i.prompt)}<br>
+      <small>${esc(i.answer)} · frame ${esc(f.title)}</small></span>
+      <span class="pill" style="background:${LEVEL_COLORS[i.bloom]}">${i.bloom}</span>
+      <small>${c?("due "+dueLabel(c)):"new"}</small></div>`;}).join("")}</div>`).join("")}`;
+},
+study(){
+  const d = deck(state.deckId); const s = state.study;
+  if(!s || s.done) return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+    <div class="card empty"><div class="big">🌺</div><h2>Session complete</h2>
+    <p>${s?`You graded ${s.graded} card${s.graded===1?"":"s"}. FSRS has scheduled what's next.`:""}</p>
+    <div class="btnrow"><button class="btn" data-go="quiz">Quiz me</button>
+    <button class="btn secondary" data-go="home">Home</button></div></div>`;
+  const item = s.queue[s.i];
+  return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+  <div class="meta"><span>card ${s.i+1} / ${s.queue.length}</span><span>frame ${esc(item.frameTitle)}</span><span>ladder rung: ${ladderRung(d)}</span></div>
+  <div class="progressbar"><i style="width:${(s.i/s.queue.length)*100}%"></i></div>
+  <div class="meta"><span>🌱 sprout ${"●".repeat(s.graded)}${"○".repeat(Math.max(0,s.queue.length-s.graded))}</span></div>
+  <div class="card study-card">
+    <div><span class="pill" style="background:${LEVEL_COLORS[item.bloom]}">${item.bloom}</span></div>
+    <div class="prompt">${esc(item.prompt)}</div>
+    ${s.revealed?`<div class="answer">${esc(item.answer)}</div>`:
+      `<button class="btn" id="reveal" style="align-self:center">Reveal</button>`}
+  </div>
+  ${s.revealed?`<div class="grades">${[["Again","again","#FFC9C9"],["Hard","hard","#FFD6A5"],
+    ["Good","good","#B8E0D2"],["Easy","easy","#A2D2FF"]].map(([label,r,bg])=>
+    `<button class="grade" data-grade="${r}" style="background:${bg}">${label}
+     <small>${r==="again"?"~10 min":r==="hard"?"~1d":r==="good"?"~3d":"~7d+"}</small></button>`).join("")}</div>`:""}`;
+},
+quiz(){
+  const d = deck(state.deckId); const q = state.quiz;
+  if(!q || q.done) return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+    <div class="card empty"><div class="big">🏆</div><h2>${q?`You scored ${q.score} / ${q.items.length}`:"Quiz"}</h2>
+    <p>${q?(q.score===q.items.length?"Perfect bloom. 🌸":"Every miss is a seed for the next review."):""}</p>
+    <div class="btnrow"><button class="btn" data-go="study">Study</button>
+    <button class="btn secondary" data-go="home">Home</button></div></div>`;
+  const item = q.items[q.i];
+  return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+  <div class="meta"><span>question ${q.i+1} / ${q.items.length}</span><span>score ${q.score}</span><span>${item.difficulty||""}</span></div>
+  <div class="progressbar"><i style="width:${(q.i/q.items.length)*100}%"></i></div>
+  <div class="card" style="margin-bottom:14px"><span class="pill" style="background:${LEVEL_COLORS[item.bloom]}">${item.bloom}</span>
+    <div class="prompt" style="margin-top:12px">${esc(item.prompt)}</div></div>
+  ${item.multi?`<p style="font-weight:900;color:var(--muted)">Multi-select — pick every correct answer, then check.</p>
+    ${item.choices.map(c=>{const picked=(q.picked||[]).includes(c);
+      const cls=q.checked?(item.answer.includes(c)?"correct":picked?"wrong":""):picked?"picked":"";
+      return `<button class="choice ${cls}" data-multi="${esc(c)}" ${q.checked?"disabled":""}>
+        <span class="box">${picked?"✓":""}</span>${esc(c)}</button>`;}).join("")}
+    ${q.checked?`<button class="btn" id="quiz-next" style="width:100%">${q.i+1<q.items.length?"Next":"Finish"}</button>`
+               :`<button class="btn" id="quiz-check" style="width:100%">Check answers</button>`}`
+  :`${item.choices.map(c=>`<button class="choice ${q.answered?(c===item.answer?"correct":c===q.answered?"wrong":""):""}"
+     data-choice="${esc(c)}" ${q.answered?"disabled":""}>${esc(c)}</button>`).join("")}
+  ${q.answered?`<button class="btn" id="quiz-next" style="width:100%">${q.i+1<q.items.length?"Next":"Finish"}</button>`:""}`}`;
+},
+match(){
+  const d = deck(state.deckId); const m = state.match;
+  if(!m) return Screens.deck();
+  if(m.remaining.size===0) return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+    <div class="card empty"><div class="big">🎉</div><h2>All matched!</h2>
+    <p>Frame <b>${esc(m.frameTitle)}</b> in ${m.moves} moves.</p>
+    <div class="btnrow"><button class="btn" id="match-again">Play again</button>
+    <button class="btn secondary" data-go="home">Home</button></div></div>`;
+  return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+  <h2 style="margin:4px 0">Match the frame elements</h2>
+  <p style="color:var(--muted);font-weight:700">Frame <b>${esc(m.frameTitle)}</b> — pair each element with its target. ${m.remaining.size} pairs left · ${m.moves} moves</p>
+  <div class="tiles">${m.tiles.map((t,idx)=>`<button class="tile ${m.sel===idx?"sel":""} ${m.remaining.has(t.fe)?"":"matched"} ${m.miss===idx?"miss":""}"
+    data-tile="${idx}">${esc(t.text)}</button>`).join("")}</div>`;
+},
+editor(){
+  return `<button class="back" data-go="home">← Home</button>
+  <h1 style="font-size:36px;margin:6px 0">Create a deck 🌼</h1>
+  <p style="color:var(--muted);font-weight:700">Saved locally as EDN — yours, offline, exportable.</p>
+  <div class="card">
+    <label>Deck title</label><input type="text" id="ed-title" placeholder="e.g. Haitian Creole Basics">
+    <label>Subtitle</label><input type="text" id="ed-sub" placeholder="What will you grow?">
+    <label>Items — one per line: <code>prompt | answer | bloom-level</code>, or paste <code>term - definition</code> lines (Quizlet-style import)</label>
+    <textarea id="ed-items" rows="7" placeholder="How do you say 'Hello'? | Bonjou | remember
+Which word means 'thank you'? | Mèsi | remember
+You're leaving a friend's house. You say… | Orevwa | apply"></textarea>
+    <button class="btn" id="ed-save" style="width:100%">Save deck as local EDN</button>
+  </div>
+  ${localDecks.length?`<h3>Your decks</h3>${localDecks.map(d=>`<div class="card" style="margin-bottom:11px">
+    <div class="row"><div class="grow"><b>${esc(d.title)}</b><br><small style="color:var(--muted);font-weight:800">
+    ${itemsOf(d).length} items · :${d.id}</small></div>
+    <button class="btn secondary" data-export="${d.id}">Export .edn</button>
+    <button class="btn secondary" data-delete="${d.id}">Delete</button></div></div>`).join("")}`:""}`;
+},
+learn(){
+  const d=deck(state.deckId), s=state.learn;
+  if(!s||s.done) return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+    <div class="card empty"><div class="big">🎓</div><h2>Learn round complete</h2>
+    <p>${s?`You knew ${s.known} of ${s.queue.length}. Still-learning cards come back sooner.`:""}</p>
+    <div class="btnrow"><button class="btn" data-go="learn">Another round</button>
+    <button class="btn secondary" data-go="home">Home</button></div></div>`;
+  const item=s.queue[s.i];
+  return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+  <div class="meta"><span>Learn · ${s.i+1} / ${s.queue.length}</span><span>known ${s.known}</span>
+  <span class="pill" style="background:${LEVEL_COLORS[item.bloom]}">${item.bloom}</span></div>
+  <div class="progressbar"><i style="width:${s.i/s.queue.length*100}%"></i></div>
+  <div class="card" style="margin-bottom:14px"><small style="font-weight:900;color:var(--muted)">SELECT THE CORRECT ANSWER · keys <span class="kbd">1</span>–<span class="kbd">4</span></small>
+  <div class="prompt" style="margin-top:10px">${esc(item.prompt)}</div></div>
+  ${s.choices.map((c,idx)=>`<button class="choice ${s.picked?(c===item.answer?"correct":c===s.picked?"wrong":""):""}"
+    data-learn="${esc(c)}" ${s.picked?"disabled":""}><span class="kbd">${idx+1}</span>&nbsp; ${esc(c)}</button>`).join("")}
+  ${s.picked?`<div class="card" style="text-align:center"><b>${s.picked===item.answer?"Correct — nicely bloomed 🌸":"Not quite — the answer is "+esc(item.answer)}</b>
+    <div class="btnrow"><button class="btn" id="learn-next">${s.i+1<s.queue.length?"Next card":"Finish"}</button></div></div>`
+   :`<button class="btn secondary" id="learn-dunno" style="width:100%">I don't know yet — show me</button>`}`;
+},
+flashcards(){
+  const d=deck(state.deckId), s=state.flash;
+  if(!s) return Screens.deck();
+  const item=s.queue[s.i];
+  return `<button class="back" data-go="deck">← ${esc(d.title)}</button>
+  <div class="meta"><span>Flashcards · ${s.i+1} / ${s.queue.length}</span>
+  <span>tap card to flip · <span class="kbd">space</span></span></div>
+  <div class="progressbar"><i style="width:${(s.i+1)/s.queue.length*100}%"></i></div>
+  <div class="flip ${s.flipped?"flipped":""}" id="flipcard"><div class="flip-inner">
+    <div class="card face"><span class="pill" style="background:${LEVEL_COLORS[item.bloom]}">${item.bloom}</span>
+      <div class="prompt">${esc(item.prompt)}</div><small style="color:var(--muted);font-weight:900">TERM · tap to flip</small></div>
+    <div class="card face back"><div class="answer" style="font-size:34px">${esc(item.answer)}</div>
+      <small style="color:var(--muted);font-weight:900">DEFINITION · frame ${esc(item.frameTitle||"")}</small></div>
+  </div></div>
+  <div class="btnrow"><button class="btn secondary" id="flash-prev">← Prev</button>
+  <button class="star" id="flash-star" title="Star this card">${starred.includes(item.id)?"⭐":"☆"}</button>
+  <button class="btn mint" id="flash-shuffle">Shuffle</button>
+  <button class="btn" id="flash-next">Next →</button></div>
+  <div class="btnrow"><button class="btn peach" data-grade-flash="again">Still learning</button>
+  <button class="btn" data-grade-flash="good">Know it ✓</button></div>`;
+},
+import(){
+  return `<button class="back" data-go="home">← Home</button>
+  <h1 style="font-size:36px;margin:6px 0">Import a deck 📥</h1>
+  <p style="color:var(--muted);font-weight:700">Quizlet, Anki, Brainscape, CSV/TSV, JSON, or Bloom EDN.
+  In Quizlet: open your set → <b>⋯ → Export</b> → copy, then paste below. Everything stays on this device.</p>
+  <div class="card">
+    <label>Deck title</label><input type="text" id="imp-title" placeholder="e.g. Biology Midterm (from Quizlet)">
+    <div class="drop" id="imp-drop">Drop a .txt / .csv / .tsv / .json / .edn file here<br>or tap to choose
+      <input type="file" id="imp-file" accept=".txt,.csv,.tsv,.json,.edn" style="display:none"></div>
+    <label style="display:block;margin-top:16px">…or paste the export</label>
+    <textarea id="imp-text" rows="8" placeholder="hola&#9;hello&#10;gracias&#9;thank you&#10;&#10;— or —&#10;mitochondria, powerhouse of the cell"></textarea>
+    <div id="imp-preview" style="font-weight:900;color:var(--muted);margin-bottom:12px"></div>
+    <button class="btn" id="imp-go" style="width:100%">Import into Bloom</button>
+  </div>`;
+},
+sitemap(){
+  const routes=[["home","#/","Home — decks, Continue, search"],
+    ["editor","#/create","Create a deck (local EDN)"],
+    ["import","#/import","Import Quizlet / Anki / CSV / JSON / EDN"],
+    ["about","#/about","About — ontology, rosette values, program EDN"],
+    ["profile","#/profile","Profile"],["stats","#/stats","Stats & Bloom mastery"],
+    ["settings","#/settings","Settings"],["preferences","#/preferences","Preferences"],
+    ["themes","#/themes","Themes — color, font, dark mode"],
+    ["starred","#/starred","Starred cards"],["achievements","#/achievements","Achievements"],
+    ["help","#/help","Help"]];
+  const deckRoutes=decks().flatMap(d=>[["deck",`#/deck/${d.id}`,`${d.title} — frames, forecast, select cards`],
+    ["learn",`#/learn/${d.id}`,`${d.title} — Learn (select the answer)`],
+    ["flashcards",`#/flashcards/${d.id}`,`${d.title} — Flashcards (flip)`],
+    ["study",`#/study/${d.id}`,`${d.title} — Study (FSRS grading)`],
+    ["quiz",`#/quiz/${d.id}`,`${d.title} — Quiz + multi-select`],
+    ["match",`#/match/${d.id}`,`${d.title} — Match frame elements`]]);
+  return `<button class="back" data-go="home">← Home</button>
+  <h1 style="font-size:36px;margin:6px 0">Sitemap 🗺️</h1>
+  <p style="color:var(--muted);font-weight:700">Every route in Bloom v${BLOOM_VERSION}. Deep links work — bookmark any of them.
+  Machine-readable: <a href="sitemap.xml" style="color:var(--primary-d);font-weight:900">sitemap.xml</a> ·
+  <a href="brand.html" style="color:var(--primary-d);font-weight:900">brand board</a></p>
+  <div class="card"><h3 style="margin-top:2px">App</h3>
+  ${routes.map(([r,h,label])=>`<a class="maplink" href="${h}"><span>${label}</span><small>${h}</small></a>`).join("")}
+  <h3>Decks &amp; modes</h3>
+  ${deckRoutes.map(([r,h,label])=>`<a class="maplink" href="${h}"><span>${esc(label)}</span><small>${h}</small></a>`).join("")}
+  </div>`;
+},
+
+
+profile(){
+  const totalItems=decks().reduce((a,d)=>a+itemsOf(d).length,0);
+  const studied=decks().reduce((a,d)=>a+itemsOf(d).filter(i=>cardOf(d.id,i.id)).length,0);
+  return `<h1 style="font-size:36px;margin:6px 0">Profile 👤</h1>
+  <div class="card" style="text-align:center">
+    <div class="avatar" style="width:84px;height:84px;font-size:38px;margin:6px auto">${esc((profile.name||"A").charAt(0).toUpperCase())}</div>
+    <label>Display name</label><input type="text" id="prof-name" value="${esc(profile.name)}" style="text-align:center">
+    <p style="color:var(--muted);font-weight:700">Better Learning On Our Minds · local-first, no account needed</p></div>
+  <div class="statgrid">
+    <div class="card"><div class="num">${decks().length}</div><b>decks</b></div>
+    <div class="card"><div class="num">${studied}/${totalItems}</div><b>cards studied</b></div>
+    <div class="card"><div class="num">${starred.length}</div><b>starred</b></div>
+    <div class="card"><div class="num">${decks().reduce((a,d)=>a+dueCount(d),0)}</div><b>due today</b></div>
+  </div>
+  <div class="btnrow"><button class="btn" data-go="stats">📊 My stats</button>
+  <button class="btn secondary" data-go="settings">⚙️ Settings</button></div>`;
+},
+stats(){
+  const allMastery={}; LEVELS.forEach(l=>{const vals=decks().map(d=>masteryOf(d)[l]);
+    allMastery[l]=vals.reduce((a,b)=>a+b,0)/Math.max(1,vals.length);});
+  const reps=Object.values(learner).flatMap(d=>Object.values(d)).reduce((a,c)=>a+(c.reps||0),0);
+  return `<h1 style="font-size:36px;margin:6px 0">Stats 📊</h1>
+  <div class="statgrid">
+    <div class="card"><div class="num">${reps}</div><b>total reviews</b></div>
+    <div class="card"><div class="num">${decks().reduce((a,d)=>a+dueCount(d),0)}</div><b>due now</b></div>
+  </div>
+  <div class="card"><h3 style="margin-top:2px">Bloom mastery across all decks</h3>
+  <div class="mastery">${LEVELS.map(l=>`<div class="m"><span>${l}</span>
+    <span class="bar"><i style="width:${Math.round(allMastery[l]*100)}%;background:${LEVEL_COLORS[l]}"></i></span>
+    <span>${Math.round(allMastery[l]*100)}%</span></div>`).join("")}</div></div>
+  ${decks().map(d=>`<div class="card"><div class="row"><div class="grow"><b>${d.emoji||"🌼"} ${esc(d.title)}</b>
+    <br><small style="color:var(--muted);font-weight:800">${dueCount(d)} due · ladder rung ${ladderRung(d)}</small></div>
+    ${ring(progressOf(d),d.accent||"#FF8FAB")}</div></div>`).join("")}`;
+},
+settings(){
+  return `<h1 style="font-size:36px;margin:6px 0">Settings ⚙️</h1>
+  <div class="card"><h3 style="margin-top:2px">Appearance</h3>
+    <div class="switchrow"><span>Dark mode</span><input type="checkbox" id="set-dark" ${theme.dark?"checked":""}></div>
+    <div class="switchrow"><span>Reduce motion</span><input type="checkbox" id="set-motion" ${prefs.reduceMotion?"checked":""}></div>
+    <div class="switchrow"><span>Confetti celebrations</span><input type="checkbox" id="set-confetti" ${prefs.confetti?"checked":""}></div>
+    <div class="btnrow"><button class="btn secondary" data-go="themes">🎨 Color &amp; font themes</button></div></div>
+  <div class="card"><h3 style="margin-top:2px">Your data</h3>
+    <p style="color:var(--muted);font-weight:700">Everything lives on this device. Export a backup or start fresh.</p>
+    <div class="btnrow"><button class="btn mint" id="export-all">Export all data (JSON)</button>
+    <button class="btn secondary" data-go="import">📥 Import a deck</button></div>
+    <div class="btnrow"><button class="btn peach" id="reset">Reset learner state</button></div></div>
+  <p style="color:var(--muted);font-weight:800;text-align:center">Bloom v${BLOOM_VERSION} · Better Learning On Our Minds</p>`;
+},
+preferences(){
+  return `<h1 style="font-size:36px;margin:6px 0">Preferences 🎛️</h1>
+  <div class="card"><h3 style="margin-top:2px">Study sessions</h3>
+    <div class="switchrow"><span>Cards per session</span>
+      <input type="number" id="pref-session" min="5" max="50" value="${prefs.sessionCap}"></div>
+    <div class="switchrow"><span>New cards per session</span>
+      <input type="number" id="pref-new" min="1" max="30" value="${prefs.newCap}"></div>
+    <div class="switchrow"><span>Confetti</span><input type="checkbox" id="pref-confetti" ${prefs.confetti?"checked":""}></div>
+    <div class="switchrow"><span>Reduce motion</span><input type="checkbox" id="pref-motion" ${prefs.reduceMotion?"checked":""}></div>
+    <p style="color:var(--muted);font-weight:700">Queue policy: due cards first, Bloom-ladder rung boosted, new cards capped — gentle, no streak guilt.</p></div>`;
+},
+themes(){
+  return `<h1 style="font-size:36px;margin:6px 0">Themes 🎨</h1>
+  <div class="card"><h3 style="margin-top:2px">Color palette</h3>
+    <div class="swatches">${Object.entries(THEMES).map(([k,t])=>
+      `<button class="swatch ${theme.palette===k?"on":""}" data-palette="${k}" title="${k}" style="background:${t.primary};width:52px;height:52px"></button>`).join("")}</div>
+    <p style="color:var(--muted);font-weight:800">${Object.keys(THEMES).join(" · ")}</p></div>
+  <div class="card"><h3 style="margin-top:2px">Font</h3>
+    ${Object.keys(FONTS).map(f=>`<button class="choice ${theme.font===f?"picked":""}" data-font="${f}"
+      style="font-family:${FONTS[f]}">${f[0].toUpperCase()+f.slice(1)} — Grow a little every day</button>`).join("")}</div>
+  <div class="card"><div class="switchrow"><span>Dark mode</span>
+    <input type="checkbox" id="theme-dark" ${theme.dark?"checked":""}></div></div>`;
+},
+starred(){
+  const items=decks().flatMap(d=>itemsOf(d).filter(i=>starred.includes(i.id)).map(i=>({...i,deckTitle:d.title,deckId:d.id})));
+  return `<h1 style="font-size:36px;margin:6px 0">Starred ⭐</h1>
+  ${items.length?items.map(i=>`<div class="card"><div class="row"><div class="grow">
+    <b>${esc(i.prompt)}</b><br><small style="color:var(--muted);font-weight:800">${esc(i.answer)} · ${esc(i.deckTitle)}</small></div>
+    <button class="star" data-unstar="${i.id}">⭐</button></div></div>`).join("")
+   :`<div class="card empty"><div class="big">☆</div>No starred cards yet — star them in Flashcards mode.</div>`}`;
+},
+achievements(){
+  const studied=decks().reduce((a,d)=>a+itemsOf(d).filter(i=>cardOf(d.id,i.id)).length,0);
+  const reps=Object.values(learner).flatMap(d=>Object.values(d)).reduce((a,c)=>a+(c.reps||0),0);
+  const badges=[["🌱","First sprout","Study your first card",studied>=1],
+    ["🌿","Taking root","Study 10 cards",studied>=10],
+    ["🌸","In bloom","Study 25 cards",studied>=25],
+    ["🔁","Steady gardener","50 total reviews",reps>=50],
+    ["⭐","Star collector","Star 5 cards",starred.length>=5],
+    ["📥","Deck importer","Import or create a deck",localDecks.length>=1],
+    ["🧠","Frame thinker","Study FrameNet Foundations",!!learner["framenet-foundations"]],
+    ["🏆","Mastery path","Reach 60% on any Bloom level",decks().some(d=>LEVELS.some(l=>masteryOf(d)[l]>=0.6))]];
+  return `<h1 style="font-size:36px;margin:6px 0">Achievements 🏆</h1>
+  <div class="badgegrid">${badges.map(([ic,name,desc,earned])=>
+    `<div class="card badge-card ${earned?"earned":""}"><div class="big">${ic}</div>
+     <b>${name}</b><br><small style="color:var(--muted);font-weight:800">${desc}${earned?" · earned ✓":""}</small></div>`).join("")}</div>`;
+},
+help(){
+  return `<h1 style="font-size:36px;margin:6px 0">Help 💡</h1>
+  ${[["🎓 Learn","Select the correct answer card. Keys 1–4 work too. Known cards schedule later; still-learning cards return sooner."],
+     ["🃏 Flashcards","Tap to flip term ↔ definition. Star the tricky ones, shuffle, sort Know it / Still learning."],
+     ["▶ Study (FSRS)","Reveal, then grade Again/Hard/Good/Easy. FSRS sets the next due date; the sprout grows per card."],
+     ["Quiz + multi-select","Four choices, same-frame distractors, plus select-ALL frame questions."],
+     ["📥 Import","Quizlet: set → ⋯ → Export → copy → paste in Import. Anki text, CSV, JSON and EDN work too."],
+     ["🎨 Themes","Palette, font and dark mode live in the top bar — and on the Themes page. Everything persists on-device."]]
+    .map(([t,b])=>`<div class="card"><h3 style="margin:2px 0 4px">${t}</h3>
+      <p style="color:var(--muted);font-weight:700;margin:0">${b}</p></div>`).join("")}`;
+},
+
+about(){
+  return `<button class="back" data-go="home">← Home</button>
+  <h1 style="font-size:36px;margin:6px 0">Under the petals 🌸</h1>
+  <p style="font-weight:700;color:var(--muted)">Bloom is a <b>LOSS-MVC</b> app: Language (EDN DSL) ·
+  Ontology (FrameNet × Bloom) · Spec-first (<code>.love</code> per module) · Service-oriented ·
+  Model / View / Controller. The Flutter + ClojureDart app interprets this exact program:</p>
+  <pre>{:program/id :bloom/bootstrap
+ :program/version 1
+ :routes
+ [${PROGRAM.routes.map(r=>`{:route/id :${r.id} :path "${r.path}" :screen :${r.screen}}`).join("\n  ")}]
+ :packs [${packs.map(p=>":"+p.id).join(" ")}]}</pre>
+  <div class="card" style="text-align:center"><svg width="120" height="120" style="border-radius:24%" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><rect width="240" height="240" rx="58" fill="#FFF7FB"/><ellipse cx="120" cy="64" rx="35" ry="64" fill="#FF8FAB" transform="rotate(0 120 120)"/><ellipse cx="120" cy="64" rx="35" ry="64" fill="#B8E0D2" transform="rotate(72 120 120)"/><ellipse cx="120" cy="64" rx="35" ry="64" fill="#FFD6A5" transform="rotate(144 120 120)"/><ellipse cx="120" cy="64" rx="35" ry="64" fill="#C7CEEA" transform="rotate(216 120 120)"/><ellipse cx="120" cy="64" rx="35" ry="64" fill="#F2C94C" transform="rotate(288 120 120)"/><circle cx="120" cy="120" r="24" fill="#FFF7FB"/><circle cx="112" cy="116" r="4" fill="#3D2C3E"/><circle cx="128" cy="116" r="4" fill="#3D2C3E"/><path d="M110 128 C115 134 125 134 130 128" fill="none" stroke="#3D2C3E" stroke-width="5" stroke-linecap="round"/></svg>
+  <h3 style="margin:10px 0 2px">Balance · Love · Openness · Ownership · Mastery</h3>
+  <p style="font-weight:700;color:var(--muted)">Five petals, five values. Master mark: the head-sprout —
+  <b>Better Learning On Our Minds</b>. <a href="brand.html" style="color:var(--primary-d);font-weight:900">See all 12 brand directions →</a></p></div>
+  <div class="card"><h3 style="margin-top:2px">How a grade flows</h3>
+  <p style="font-weight:700;color:var(--muted)">widget → re-dash event → controller → service →
+  FSRS <code>reviewCard</code> → learner store (EDN) → effects → re-render.
+  Manifest first, frame files decompressed on demand from <code>.bloompack</code>.</p>
+  <div class="btnrow"><button class="btn secondary" id="reset">Reset learner state</button></div></div>
+  <footer>specs/*.love · docs/architecture.md · AGENTS.md in the repo</footer>`;
+}
+};
+
+function startStudy(){ const d=deck(state.deckId);
+  state.study={queue:buildQueue(d), i:0, revealed:false, graded:0, done:false}; }
+function startQuiz(){ const d=deck(state.deckId); const all=itemsOf(d);
+  const multi=shuffle(d.frames.filter(f=>f.fes.length>=3)).slice(0,2).map(f=>{
+    const correct=f.fes.map(fe=>fe.target);
+    const wrong=shuffle(all.filter(x=>x.frame!==f.id).map(x=>x.answer)).slice(0,2);
+    return {id:"multi-"+f.id,multi:true,bloom:"analyze",frame:f.id,frameTitle:f.title,
+      prompt:`Select ALL that belong to the frame “${f.title}”`,answer:correct,
+      choices:shuffle([...correct.slice(0,3),...wrong]),difficulty:"multi-select"};});
+  state.quiz={items:shuffle([...multi,...shuffle(all).slice(0,7).map(i=>{
+    const sameFrame=all.filter(x=>x.frame===i.frame&&x.answer!==i.answer).map(x=>x.answer);
+    const others=all.filter(x=>x.frame!==i.frame&&x.answer!==i.answer).map(x=>x.answer);
+    const distractors=[...new Set([...shuffle(sameFrame),...shuffle(others),...i.choices.filter(c=>c!==i.answer)])].slice(0,3);
+    return {...i, choices:shuffle([i.answer,...distractors]),
+            difficulty: LEVELS.indexOf(i.bloom)>=3?"stretch":LEVELS.indexOf(i.bloom)>=1?"growing":"warm-up"};
+  })]), i:0, score:0, answered:null, picked:[], checked:false, done:false}; }
+function startMatch(){ const d=deck(state.deckId);
+  const f=d.frames[Math.floor(Math.random()*d.frames.length)];
+  const tiles=shuffle(f.fes.slice(0,4).flatMap(fe=>[{fe:fe.id,text:fe.label},{fe:fe.id,text:fe.target}]));
+  state.match={frameTitle:f.title, tiles, remaining:new Set(f.fes.slice(0,4).map(x=>x.id)),
+               sel:null, miss:null, moves:0}; }
+
+
+function startLearn(){ const d=deck(state.deckId);
+  const queue=state.selectedOnly&&state.selected?.length
+    ? itemsOf(d).filter(i=>state.selected.includes(i.id)) : buildQueue(d);
+  state.learn={queue:shuffle(queue),i:0,known:0,picked:null,done:false};
+  state.learn.choices=learnChoices(state.learn.queue[0],d); }
+function learnChoices(item,d){ if(!item) return [];
+  const pool=itemsOf(d).filter(x=>x.id!==item.id).map(x=>x.answer);
+  return shuffle([...new Set([item.answer,...shuffle(pool).slice(0,3)])]); }
+function startFlash(){ const d=deck(state.deckId);
+  state.flash={queue:shuffle(itemsOf(d)),i:0,flipped:false}; }
+function topbar(){
+  const totalDue=decks().reduce((a,d)=>a+dueCount(d),0);
+  const initial=(profile.name||"A").trim().charAt(0).toUpperCase();
+  return `<div class="topbar"><div class="logo" data-go="home" style="cursor:pointer">${markInline} Bloom<span style="color:var(--primary-d)">.</span></div>
+  <span class="chip">${totalDue} due · v${BLOOM_VERSION}</span><div class="spacer"></div>
+  <button class="iconbtn" id="theme-btn" title="Theme">🎨</button>
+  <button class="iconbtn" id="dark-btn" title="Dark / light">${theme.dark?"☀️":"🌙"}</button>
+  <div style="position:relative"><button class="avatar" id="profile-btn" title="Profile">${initial}</button>
+  ${state.menu==="profile"?`<div class="menu">
+    <button data-go="profile">👤 Profile</button><button data-go="stats">📊 Stats</button>
+    <button data-go="starred">⭐ Starred cards</button><button data-go="achievements">🏆 Achievements</button>
+    <button data-go="settings">⚙️ Settings</button><button data-go="preferences">🎛️ Preferences</button>
+    <button data-go="themes">🎨 Themes</button><button data-go="sitemap">🗺️ Sitemap</button>
+    <button data-go="help">💡 Help</button></div>`:""}</div>
+  ${state.menu==="theme"?`<div class="menu" style="right:110px"><label>Color</label>
+    <div class="swatches">${Object.entries(THEMES).map(([k,t])=>
+      `<button class="swatch ${theme.palette===k?"on":""}" data-palette="${k}" title="${k}" style="background:${t.primary}"></button>`).join("")}</div>
+    <label>Font</label><select id="font-sel">${Object.keys(FONTS).map(f=>
+      `<option value="${f}" ${theme.font===f?"selected":""}>${f[0].toUpperCase()+f.slice(1)}</option>`).join("")}</select>
+    <button id="dark-toggle">${theme.dark?"☀️ Light mode":"🌙 Dark mode"}</button></div>`:""}
+  </div>`;
+}
+function render(){
+  $("#app").innerHTML = topbar() + (Screens[state.route]||Screens.home)();
+  const tabs=[["home","🏠","Home"],["editor","➕","Create"],["import","📥","Import"],
+    ["starred","⭐","Starred"],["stats","📊","Stats"],["profile","👤","Profile"],
+    ["achievements","🏆","Badges"],["themes","🎨","Themes"],["settings","⚙️","Settings"],
+    ["sitemap","🗺️","Map"],["help","💡","Help"],["about","🌸","About"]];
+  $("#nav").innerHTML = tabs.map(([r,ic,l])=>`<button data-go="${r}" class="${state.route===r?"on":""}"><span class="ic">${ic}</span>${l}</button>`).join("")
+    + '<div class="fade-edge"></div>';
+  window.scrollTo(0,0); bind();
+}
+function go(route, deckId){ state.menu=null;
+  if(deckId) state.deckId=deckId;
+  if(route==="deck" && deckId) state.frameId=null;
+  if(route==="study") startStudy();
+  if(route==="learn") startLearn();
+  if(route==="flashcards") startFlash();
+  if(route==="quiz") startQuiz();
+  if(route==="match") startMatch();
+  state.route=route;
+  const hash=route==="home"?"#/":state.deckId&&["deck","learn","flashcards","study","quiz","match"].includes(route)
+    ?`#/${route}/${state.deckId}`:`#/${route==="editor"?"create":route}`;
+  if(location.hash!==hash) history.replaceState(null,"",hash);
+  render();
+}
+function routeFromHash(){
+  const m=location.hash.match(/^#\/(\w+)(?:\/(.+))?$/); if(!m) return;
+  const map={create:"editor",deck:"deck",learn:"learn",flashcards:"flashcards",
+             study:"study",quiz:"quiz",match:"match",import:"import",sitemap:"sitemap",about:"about",profile:"profile",stats:"stats",settings:"settings",preferences:"preferences",themes:"themes",starred:"starred",achievements:"achievements",help:"help"};
+  if(map[m[1]]) go(map[m[1]], m[2]?decodeURIComponent(m[2]):undefined);
+}
+addEventListener("hashchange",routeFromHash);
+function bind(){
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  document.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>go("deck", el.dataset.open));
+  document.querySelectorAll("[data-frame]").forEach(b=>b.onclick=()=>{state.frameId=b.dataset.frame||null;render();});
+  const q=$("#q"); if(q) q.oninput=()=>{state.query=q.value; const v=q.value; render();
+    const nq=$("#q"); nq.focus(); nq.setSelectionRange(v.length,v.length);};
+  const reveal=$("#reveal"); if(reveal) reveal.onclick=()=>{state.study.revealed=true;render();};
+  document.querySelectorAll("[data-grade]").forEach(b=>b.onclick=()=>{
+    const s=state.study, item=s.queue[s.i];
+    const c=gradeCard(state.deckId,item,b.dataset.grade); s.graded++;
+    toast(`Next review ${dueLabel(c)} · stability ${c.stability.toFixed(1)}d`);
+    s.i++; s.revealed=false; if(s.i>=s.queue.length){s.done=true; confetti();} render();});
+  document.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{
+    const qz=state.quiz, item=qz.items[qz.i]; qz.answered=b.dataset.choice;
+    if(qz.answered===item.answer){qz.score++; gradeCard(state.deckId,item,"good");}
+    else gradeCard(state.deckId,item,"again");
+    render();});
+  const qn=$("#quiz-next"); if(qn) qn.onclick=()=>{const qz=state.quiz; qz.i++; qz.answered=null; qz.picked=[]; qz.checked=false;
+    if(qz.i>=qz.items.length){qz.done=true; confetti();} render();};
+  document.querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>{
+    const m=state.match, idx=+b.dataset.tile, tile=m.tiles[idx];
+    if(!m.remaining.has(tile.fe)) return;
+    if(m.sel===null){m.sel=idx; m.miss=null;}
+    else if(m.sel===idx){m.sel=null;}
+    else{ m.moves++; const first=m.tiles[m.sel];
+      if(first.fe===tile.fe){m.remaining.delete(tile.fe); m.sel=null;
+        if(m.remaining.size===0) confetti();}
+      else{ m.miss=idx; const keep=m.sel; m.sel=null;
+        setTimeout(()=>{m.miss=null; render();},450); } }
+    render();});
+  const ma=$("#match-again"); if(ma) ma.onclick=()=>{startMatch();render();};
+  const saveBtn=$("#ed-save"); if(saveBtn) saveBtn.onclick=()=>{
+    const title=$("#ed-title").value.trim(); if(!title) return toast("Give your deck a title 🌼");
+    const lines=$("#ed-items").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    if(!lines.length) return toast("Add at least one item");
+    const id=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36);
+    const items=lines.map((line,i)=>{
+      let [prompt,answer,level]=line.split("|").map(s=>(s||"").trim());
+      if(!answer){ const m=line.split(/\t|\s[-–—:]\s/); if(m.length>=2){ prompt="What does “"+m[0].trim()+"” mean?"; answer=m.slice(1).join(" ").trim(); } }
+      const pool=lines.map(l=>l.split("|")[1]?.trim()).filter(Boolean);
+      const choices=shuffle([...new Set([answer,...shuffle(pool.filter(p=>p!==answer)).slice(0,3)])]);
+      return {id:id+"-"+i, bloom:LEVELS.includes(level)?level:"remember",
+              prompt:prompt||"Prompt", answer:answer||"Answer", choices};});
+    localDecks.push({id,title,sub:$("#ed-sub").value.trim()||"Your deck",emoji:"🌼",
+      accent:"#CDB4DB",local:true,
+      frames:[{id:"main",title:"Main frame",
+               fes:items.slice(0,4).map(i=>({id:i.id,label:i.prompt.slice(0,28),target:i.answer})),
+               items}]});
+    save(); toast("Deck saved as local EDN 🌸"); go("deck",id);};
+  document.querySelectorAll("[data-export]").forEach(b=>b.onclick=()=>{
+    const d=deck(b.dataset.export);
+    const edn=`{:pack/id :${d.id}\n :title ${JSON.stringify(d.title)}\n :frames\n [{:frame/id :main\n   :frame/items\n   [${itemsOf(d).map(i=>`{:item/id :${i.id} :item/bloom :${i.bloom}\n     :item/prompt ${JSON.stringify(i.prompt)} :item/answer ${JSON.stringify(i.answer)}}`).join("\n    ")}]}]}\n`;
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([edn],{type:"text/plain"}));
+    a.download=d.id+".edn"; a.click();});
+  document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{
+    localDecks=localDecks.filter(d=>d.id!==b.dataset.delete); save(); render();});
+
+  document.querySelectorAll("[data-learn]").forEach(b=>b.onclick=()=>{
+    const s=state.learn,item=s.queue[s.i]; s.picked=b.dataset.learn;
+    if(s.picked===item.answer){s.known++; gradeCard(state.deckId,item,"good");}
+    else gradeCard(state.deckId,item,"again"); render();});
+  const ld=$("#learn-dunno"); if(ld) ld.onclick=()=>{const s=state.learn;
+    s.picked="__dunno__"; gradeCard(state.deckId,s.queue[s.i],"again"); render();};
+  const ln=$("#learn-next"); if(ln) ln.onclick=()=>{const s=state.learn; s.i++; s.picked=null;
+    if(s.i>=s.queue.length){s.done=true; confetti();}
+    else s.choices=learnChoices(s.queue[s.i],deck(state.deckId)); render();};
+  const fc=$("#flipcard"); if(fc) fc.onclick=()=>{state.flash.flipped=!state.flash.flipped; render();};
+  const fn=$("#flash-next"); if(fn) fn.onclick=()=>{const s=state.flash;
+    s.i=(s.i+1)%s.queue.length; s.flipped=false; render();};
+  const fp=$("#flash-prev"); if(fp) fp.onclick=()=>{const s=state.flash;
+    s.i=(s.i-1+s.queue.length)%s.queue.length; s.flipped=false; render();};
+  const fs2=$("#flash-shuffle"); if(fs2) fs2.onclick=()=>{startFlash(); render();};
+  const fst=$("#flash-star"); if(fst) fst.onclick=()=>{toggleStar(state.flash.queue[state.flash.i].id); render();};
+  document.querySelectorAll("[data-grade-flash]").forEach(b=>b.onclick=()=>{
+    const s=state.flash; gradeCard(state.deckId,s.queue[s.i],b.dataset.gradeFlash);
+    toast(b.dataset.gradeFlash==="good"?"Known — scheduled later ✓":"Still learning — coming back soon 🌱");
+    s.i=(s.i+1)%s.queue.length; s.flipped=false; render();});
+  document.querySelectorAll("[data-multi]").forEach(b=>b.onclick=()=>{
+    const q=state.quiz; q.picked=q.picked||[];
+    q.picked=q.picked.includes(b.dataset.multi)?q.picked.filter(x=>x!==b.dataset.multi):[...q.picked,b.dataset.multi];
+    render();});
+  const qc=$("#quiz-check"); if(qc) qc.onclick=()=>{const q=state.quiz,item=q.items[q.i];
+    q.checked=true;
+    const ok=(q.picked||[]).length===item.answer.slice(0,3).length &&
+             (q.picked||[]).every(c=>item.answer.includes(c));
+    if(ok){q.score++; toast("All correct 🌸");} else toast("Not quite — green ones were correct");
+    render();};
+  const sa=$("#sel-all"); if(sa) sa.onclick=()=>{state.selecting=true; state.selected=state.selected||[]; render();};
+  document.querySelectorAll("[data-select]").forEach(cb=>cb.onchange=()=>{
+    state.selected=state.selected||[];
+    state.selected=cb.checked?[...state.selected,cb.dataset.select]
+                             :state.selected.filter(x=>x!==cb.dataset.select); render();});
+  const ss=$("#sel-study"); if(ss) ss.onclick=()=>{state.selectedOnly=true; go("learn"); state.selectedOnly=false;};
+  const sn=$("#sel-none"); if(sn) sn.onclick=()=>{state.selected=[]; render();};
+  const sd=$("#sel-done"); if(sd) sd.onclick=()=>{state.selecting=false; render();};
+  const impText=$("#imp-text"), impPrev=$("#imp-preview");
+  const previewImport=()=>{ if(!impText) return;
+    const {cards,format}=parseDeckText(impText.value);
+    impPrev.textContent=cards.length?`Detected ${format} · ${cards.length} cards ready`:""; };
+  if(impText) impText.oninput=previewImport;
+  const drop=$("#imp-drop"), file=$("#imp-file");
+  if(drop&&file){ drop.onclick=()=>file.click();
+    drop.ondragover=e=>{e.preventDefault(); drop.classList.add("over");};
+    drop.ondragleave=()=>drop.classList.remove("over");
+    drop.ondrop=e=>{e.preventDefault(); drop.classList.remove("over");
+      const f=e.dataTransfer.files[0]; if(f) f.text().then(t=>{impText.value=t;
+        if(!$("#imp-title").value) $("#imp-title").value=f.name.replace(/\.[^.]+$/,"");
+        previewImport();});};
+    file.onchange=()=>{const f=file.files[0]; if(f) f.text().then(t=>{impText.value=t;
+      if(!$("#imp-title").value) $("#imp-title").value=f.name.replace(/\.[^.]+$/,"");
+      previewImport();});}; }
+  const ig=$("#imp-go"); if(ig) ig.onclick=()=>{
+    const {cards,format}=parseDeckText(impText.value);
+    if(!cards.length) return toast("No cards detected — check the format");
+    const title=$("#imp-title").value.trim()||"Imported deck";
+    const id=importDeck(title,cards,format);
+    toast(`Imported ${cards.length} cards (${format}) 📥`); go("deck",id);};
+
+  const tb=$("#theme-btn"); if(tb) tb.onclick=e=>{e.stopPropagation();
+    state.menu=state.menu==="theme"?null:"theme"; render();};
+  const pb=$("#profile-btn"); if(pb) pb.onclick=e=>{e.stopPropagation();
+    state.menu=state.menu==="profile"?null:"profile"; render();};
+  const db=$("#dark-btn"); if(db) db.onclick=()=>{theme.dark=!theme.dark; applyTheme(); render();};
+  const dt=$("#dark-toggle"); if(dt) dt.onclick=()=>{theme.dark=!theme.dark; applyTheme(); render();};
+  document.querySelectorAll("[data-palette]").forEach(b=>b.onclick=()=>{
+    theme.palette=b.dataset.palette; applyTheme(); render();});
+  document.querySelectorAll("[data-font]").forEach(b=>b.onclick=()=>{
+    theme.font=b.dataset.font; applyTheme(); render();});
+  const fsel=$("#font-sel"); if(fsel) fsel.onchange=()=>{theme.font=fsel.value; applyTheme(); render();};
+  const bindCheck=(id,fn)=>{const el=$(id); if(el) el.onchange=()=>{fn(el.checked); applyTheme(); render();};};
+  bindCheck("#set-dark",v=>theme.dark=v); bindCheck("#theme-dark",v=>theme.dark=v);
+  bindCheck("#set-motion",v=>prefs.reduceMotion=v); bindCheck("#pref-motion",v=>prefs.reduceMotion=v);
+  bindCheck("#set-confetti",v=>prefs.confetti=v); bindCheck("#pref-confetti",v=>prefs.confetti=v);
+  const ps=$("#pref-session"); if(ps) ps.onchange=()=>{prefs.sessionCap=Math.max(5,Math.min(50,+ps.value||20)); applyTheme(); toast("Session size saved");};
+  const pn=$("#pref-new"); if(pn) pn.onchange=()=>{prefs.newCap=Math.max(1,Math.min(30,+pn.value||10)); applyTheme(); toast("New-card cap saved");};
+  const prof=$("#prof-name"); if(prof) prof.onchange=()=>{profile.name=prof.value.trim()||"Arepo"; applyTheme(); render();};
+  document.querySelectorAll("[data-unstar]").forEach(b=>b.onclick=()=>{toggleStar(b.dataset.unstar); render();});
+  const ea=$("#export-all"); if(ea) ea.onclick=()=>{
+    const blob=new Blob([JSON.stringify({learner,localDecks,starred,theme,prefs,profile},null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="bloom-backup.json"; a.click();};
+  const reset=$("#reset"); if(reset) reset.onclick=()=>{learner={};save();toast("Learner state reset 🌱");go("home");};
+}
+
+
+addEventListener("keydown",e=>{
+  if(/INPUT|TEXTAREA/.test(document.activeElement?.tagName||"")) return;
+  if(state.route==="learn"&&state.learn&&!state.learn.picked&&["1","2","3","4"].includes(e.key)){
+    const c=state.learn.choices[+e.key-1];
+    if(c) document.querySelector(`[data-learn="${CSS.escape(c)}"]`)?.click();
+  }
+  if(state.route==="flashcards"&&e.code==="Space"){ e.preventDefault();
+    state.flash.flipped=!state.flash.flipped; render(); }
+});
+fetch("packs.json?v=0.5.0",{cache:"no-store"}).then(r=>r.json()).then(data=>{packs=data; applyTheme(); render(); routeFromHash();})
+  .catch(()=>{ $("#app").innerHTML='<div class="card empty"><div class="big">🥀</div>Could not load packs.json</div>'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+(ns bloom.components.match-tile
+  (:require ["package:flutter/material.dart" :as m]))
+(defn match-tile [{:keys [tile selected? matched? on-press]}]
+  (m/AnimatedOpacity
+   .opacity (if matched? 0.0 1.0)
+   .duration (m/Duration. :milliseconds 220)
+   .child (m/FilledButton
+           .onPressed (when-not matched? on-press)
+           .style (m/FilledButton.styleFrom
+                   .backgroundColor (if selected? (m/Color. 0xFFFFD6A5) (m/Color. 0xFFFFFFFF))
+                   .foregroundColor (m/Color. 0xFF3D2C3E)
+                   .shape (m/RoundedRectangleBorder
+                           .borderRadius (m/BorderRadius.circular 24)))
+           .child (m/Text (:tile/text tile)))))

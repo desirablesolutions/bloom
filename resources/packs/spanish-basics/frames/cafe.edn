@@ -1,0 +1,12 @@
+{:frame/id :cafe
+ :frame/title "At the café"
+ :frame/deck :spanish-basics
+ :frame/elements
+  [{:fe/id :coffee :label "Coffee" :target "Café" :lexical-unit "café"}
+   {:fe/id :water :label "Water" :target "Agua" :lexical-unit "agua"}
+   {:fe/id :bill :label "The bill" :target "La cuenta" :lexical-unit "la cuenta"}
+   {:fe/id :table :label "Table" :target "Mesa" :lexical-unit "mesa"}]
+ :frame/items
+  [{:item/id :cafe-1 :item/frame :cafe :item/bloom :remember :item/prompt "How do you say 'Water'?" :item/answer "Agua" :item/choices ["Café" "Agua" "Mesa" "La cuenta"]}
+   {:item/id :cafe-2 :item/frame :cafe :item/bloom :apply :item/prompt "You're done and want to pay. You ask for…" :item/answer "La cuenta" :item/choices ["La mesa" "El café" "La cuenta" "El agua"]}
+   {:item/id :cafe-3 :item/frame :cafe :item/bloom :analyze :item/prompt "Which word is NOT something you drink?" :item/answer "Mesa" :item/choices ["Café" "Agua" "Mesa" "Té"]}]}

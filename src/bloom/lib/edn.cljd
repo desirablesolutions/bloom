@@ -1,0 +1,4 @@
+(ns bloom.lib.edn
+  (:require [bloom.security.edn-safe :as safe]))
+(defn read-edn [s] (safe/parse-edn s))
+(defn write-edn [x] (pr-str x))

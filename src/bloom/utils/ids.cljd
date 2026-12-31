@@ -1,0 +1,3 @@
+(ns bloom.utils.ids)
+(defn slug [s] (-> s .toLowerCase (.replaceAll (js/RegExp. "[^a-z0-9]+") "-")))
+(defn item-id [deck-id n] (keyword (str (name deck-id) "-" n)))

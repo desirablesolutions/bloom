@@ -1,0 +1,17 @@
+@Namespace bloom.events
+
+[#module events
+ [:role ::EventRegistry]
+ [:depends-on [bloom.actions bloom.controllers]]
+ [:props {:event/id keyword? :handler fn?}]
+ [:schema {:event/id :keyword}]
+ [:data {:events [[:event/app-boot] [:event/deck-open] [:event/study-grade]]}]
+
+ [#goal one-way-data-flow
+  [@::rules:always [event-handlers-return-effects] [registrations-called-from-main]]
+  [@::rules:never [ui-mutates-app-db-directly]]]
+
+ [:jobs
+  [[:job :events-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

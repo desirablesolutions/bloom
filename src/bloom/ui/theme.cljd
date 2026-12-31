@@ -1,0 +1,19 @@
+(ns bloom.ui.theme
+  (:require ["package:flutter/material.dart" :as m]))
+
+(defn theme []
+  (m/ThemeData
+   .useMaterial3 true
+   .colorScheme (m/ColorScheme.fromSeed
+                 :seedColor (m/Color. 0xFFFF8FAB)
+                 :brightness m/Brightness.light)
+   .scaffoldBackgroundColor (m/Color. 0xFFFFF7FB)
+   .fontFamily "Nunito"
+   .cardTheme (m/CardTheme
+               .elevation 0
+               .shape (m/RoundedRectangleBorder
+                       .borderRadius (m/BorderRadius.circular 28)))
+   .filledButtonTheme (m/FilledButtonThemeData
+                       .style (m/FilledButton.styleFrom
+                               .minimumSize (m/Size. 0 52)
+                               .shape (m/StadiumBorder.)))))

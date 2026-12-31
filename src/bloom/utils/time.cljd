@@ -1,0 +1,4 @@
+(ns bloom.utils.time)
+(defn now-iso [] (.toISOString (js/Date.)))
+(defn due? [iso] (<= (.parse js/Date iso) (.now js/Date)))
+(defn days-from-now [d] (.toISOString (js/Date. (+ (.now js/Date) (* d 86400000)))))

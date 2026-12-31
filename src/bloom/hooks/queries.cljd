@@ -1,0 +1,6 @@
+(ns bloom.hooks.queries
+  "Read-side queries over app-db. Pure; no IO in subscriptions.")
+(defn decks [db] (:decks db))
+(defn deck [db deck-id] (first (filter #(= deck-id (:deck/id %)) (:decks db))))
+(defn frames [db deck-id] (get-in db [:frames deck-id] []))
+(defn current-study-item [db] (let [s (:study db)] (nth (:queue s) (:index s) nil)))

@@ -1,0 +1,27 @@
+(ns bloom.services.match-generator
+  "Match pairs frame elements with their lexical units/targets."
+  (:require [bloom.utils.collections :as coll]))
+
+(defn board
+  "4 frame elements -> 8 tiles (label + target), shuffled deterministically."
+  [frame seed]
+  (let [fes (take 4 (:frame/elements frame))
+        tiles (mapcat (fn [fe] [{:tile/id (str (name (:fe/id fe)) "-label")
+                                 :fe/id (:fe/id fe) :tile/text (:label fe) :tile/kind :label}
+                                {:tile/id (str (name (:fe/id fe)) "-target")
+                                 :fe/id (:fe/id fe) :tile/text (:target fe) :tile/kind :target}])
+                      fes)]
+    {:match/frame (:frame/id frame)
+     :match/tiles (coll/shuffle-seeded tiles seed)
+     :match/remaining (set (map :fe/id fes))}))
+
+(defn select-tile
+  "Returns [board' outcome] where outcome is :pending|:matched|:miss|:complete."
+  [board selected tile]
+  (cond
+    (nil? selected) [board :pending]
+    (= (:fe/id selected) (:fe/id tile))
+    (let [remaining (disj (:match/remaining board) (:fe/id tile))]
+      [(assoc board :match/remaining remaining)
+       (if (empty? remaining) :complete :matched)])
+    :else [board :miss]))

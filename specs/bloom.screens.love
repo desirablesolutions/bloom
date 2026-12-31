@@ -1,0 +1,17 @@
+@Namespace bloom.screens
+
+[#module screens
+ [:role ::RouteTargets]
+ [:depends-on [bloom.pages bloom.layouts bloom.components]]
+ [:props {:screen/id keyword? :screen/body vector?}]
+ [:schema {:screen/body [:vector :map]}]
+ [:data {:screens [:home :deck :study :quiz :match :editor]}]
+
+ [#goal pure-view
+  [@::rules:always [props-hold-defaults]]
+  [@::rules:never [direct-data-access] [business-logic]]]
+
+ [:jobs
+  [[:job :screens-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

@@ -1,0 +1,11 @@
+{:frame/id :ordering
+ :frame/title "Ordering"
+ :frame/deck :french-cafe
+ :frame/elements
+  [{:fe/id :croissant :label "Croissant" :target "Un croissant" :lexical-unit "un croissant"}
+   {:fe/id :coffee :label "Coffee" :target "Un café" :lexical-unit "un café"}
+   {:fe/id :please :label "Please" :target "S'il vous plaît" :lexical-unit "s'il vous plaît"}
+   {:fe/id :thanks :label "Thank you" :target "Merci" :lexical-unit "merci"}]
+ :frame/items
+  [{:item/id :fr-1 :item/frame :ordering :item/bloom :remember :item/prompt "How do you say 'Thank you'?" :item/answer "Merci" :item/choices ["Bonjour" "Merci" "Au revoir" "Oui"]}
+   {:item/id :fr-2 :item/frame :ordering :item/bloom :apply :item/prompt "You want a coffee, politely: 'Un café, …'" :item/answer "S'il vous plaît" :item/choices ["Merci beaucoup" "S'il vous plaît" "Au revoir" "Bonsoir"]}]}

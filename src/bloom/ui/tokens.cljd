@@ -1,0 +1,9 @@
+(ns bloom.ui.tokens)
+(def tokens
+  {:color/bg "#FFF7FB" :color/surface "#FFFFFF" :color/primary "#FF8FAB"
+   :color/secondary "#B8E0D2" :color/accent "#FFD6A5" :color/ink "#3D2C3E"
+   :color/muted "#8A7A8E"
+   :radius/sm 16 :radius/md 24 :radius/lg 32
+   :space/1 4 :space/2 8 :space/3 12 :space/4 16 :space/6 24
+   :tap/min 48 :content/max-width 480})
+(defn token [k] (get tokens k))

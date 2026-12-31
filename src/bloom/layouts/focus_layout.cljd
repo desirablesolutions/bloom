@@ -1,0 +1,13 @@
+(ns bloom.layouts.focus-layout
+  (:require ["package:flutter/material.dart" :as m]))
+(defn focus-layout [{:keys [title body on-close]}]
+  (m/Scaffold
+   .appBar (m/AppBar .title (m/Text title) .elevation 0
+                     .backgroundColor (m/Color. 0xFFFFF7FB)
+                     .leading (m/IconButton .icon (m/Icon m/Icons.close_rounded)
+                                            .onPressed on-close))
+   .body (m/SafeArea
+          .child (m/Center
+                  .child (m/ConstrainedBox
+                          .constraints (m/BoxConstraints. :maxWidth 480)
+                          .child (m/Padding .padding (m/EdgeInsets.all 20) .child body))))))

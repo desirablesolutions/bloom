@@ -1,0 +1,17 @@
+@Namespace bloom.security
+
+[#module security
+ [:role ::SafeParsingAndBoundaries]
+ [:depends-on [bloom.lib]]
+ [:props {:guard/id keyword? :input any?}]
+ [:schema {:guard/id #{:safe-edn :safe-pack-path :manifest-guard}}]
+ [:data {:rules [:no-eval :no-absolute-paths :no-parent-traversal :no-network-by-default]}]
+
+ [#goal no-code-execution
+  [@::rules:always [edn-data-only] [manifest-validated] [path-normalized]]
+  [@::rules:never [runtime-eval] [read-string-untrusted] [path-traversal]]]
+
+ [:jobs
+  [[:job :security-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

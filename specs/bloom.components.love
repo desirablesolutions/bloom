@@ -1,0 +1,17 @@
+@Namespace bloom.components
+
+[#module components
+ [:role ::WidgetRegistry]
+ [:depends-on [bloom.ui bloom.types]]
+ [:props {:ui/type keyword? :props map?}]
+ [:schema {:ui/type :keyword :props :map}]
+ [:data {:components [:deck-card :study-card :quiz-choice :match-tile :progress-ring]}]
+
+ [#goal registry-rendering
+  [@::rules:always [unknown-type-renders-empty-state] [components-pure]]
+  [@::rules:never [component-fetches-data-directly]]]
+
+ [:jobs
+  [[:job :components-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

@@ -1,0 +1,11 @@
+(ns bloom.utils.collections)
+(defn shuffle-seeded
+  "Deterministic shuffle (LCG) so quiz/match generation is testable."
+  [coll seed]
+  (loop [v (vec coll) i (dec (count v)) s seed]
+    (if (<= i 0)
+      v
+      (let [s' (mod (+ (* s 1103515245) 12345) 2147483648)
+            j (mod s' (inc i))]
+        (recur (assoc v i (v j) j (v i)) (dec i) s')))))
+(defn index-by [k coll] (into {} (map (juxt k identity)) coll))

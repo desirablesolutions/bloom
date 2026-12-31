@@ -1,0 +1,12 @@
+{:frame/id :greeting
+ :frame/title "Greetings"
+ :frame/deck :spanish-basics
+ :frame/elements
+  [{:fe/id :hello :label "Hello" :target "Hola" :lexical-unit "hola"}
+   {:fe/id :goodbye :label "Goodbye" :target "Adiós" :lexical-unit "adiós"}
+   {:fe/id :thank-you :label "Thank you" :target "Gracias" :lexical-unit "gracias"}
+   {:fe/id :please :label "Please" :target "Por favor" :lexical-unit "por favor"}]
+ :frame/items
+  [{:item/id :greet-1 :item/frame :greeting :item/bloom :remember :item/prompt "How do you say 'Hello'?" :item/answer "Hola" :item/choices ["Hola" "Adiós" "Gracias" "Por favor"]}
+   {:item/id :greet-2 :item/frame :greeting :item/bloom :understand :item/prompt "Which greeting would you use when leaving?" :item/answer "Adiós" :item/choices ["Hola" "Adiós" "Gracias" "Buenos días"]}
+   {:item/id :greet-3 :item/frame :greeting :item/bloom :apply :item/prompt "A barista hands you your coffee. You say…" :item/answer "Gracias" :item/choices ["Hola" "Gracias" "Adiós" "Perdón"]}]}

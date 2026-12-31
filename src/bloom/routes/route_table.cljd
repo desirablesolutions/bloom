@@ -1,0 +1,7 @@
+(ns bloom.routes.route-table
+  "Derived from the EDN program, never hardcoded in widgets.")
+(defn from-program [program]
+  (into {} (map (juxt :route/id identity)) (:routes program)))
+(defn match-path [routes path]
+  (or (first (filter #(= path (:path %)) (vals routes)))
+      (get routes :home)))

@@ -1,0 +1,17 @@
+@Namespace bloom.ui
+
+[#module ui
+ [:role ::DesignSystem]
+ [:depends-on [bloom.utils]]
+ [:props {:token keyword? :value any?}]
+ [:schema {:radius :number :color :string :space :number}]
+ [:data {:tokens [:color/bg :color/primary :radius/lg :tap/min]}]
+
+ [#goal cute-mobile-first
+  [@::rules:always [min-tap-48] [radius-at-least-24]]
+  [@::rules:never [sharp-corners] [tiny-tap-targets]]]
+
+ [:jobs
+  [[:job :ui-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

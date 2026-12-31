@@ -1,0 +1,20 @@
+(ns bloom.controllers.quiz
+  (:require [bloom.services.quiz-generator :as quiz-gen]
+            [bloom.services.match-generator :as match-gen]))
+
+(defn start-quiz [db deck-id items seed]
+  {:db (assoc db :quiz {:deck-id deck-id :items (quiz-gen/quiz items seed)
+                        :index 0 :score 0 :answered nil})
+   :effects []})
+
+(defn answer [db choice]
+  (let [q (:quiz db) item (nth (:items q) (:index q) nil)
+        ok? (quiz-gen/correct? item choice)]
+    {:db (-> db (assoc-in [:quiz :answered] choice)
+             (update-in [:quiz :score] + (if ok? 1 0)))
+     :effects []}))
+
+(defn start-match [db deck-id frame seed]
+  {:db (assoc db :match (assoc (match-gen/board frame seed)
+                               :deck-id deck-id :selected nil :moves 0))
+   :effects []})

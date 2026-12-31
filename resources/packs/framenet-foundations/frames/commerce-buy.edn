@@ -1,0 +1,12 @@
+{:frame/id :commerce-buy
+ :frame/title "Commerce_buy"
+ :frame/deck :framenet-foundations
+ :frame/elements
+  [{:fe/id :buyer :label "Buyer" :target "the one who pays" :lexical-unit "the one who pays"}
+   {:fe/id :goods :label "Goods" :target "what is bought" :lexical-unit "what is bought"}
+   {:fe/id :seller :label "Seller" :target "the one who sells" :lexical-unit "the one who sells"}
+   {:fe/id :money :label "Money" :target "what is paid" :lexical-unit "what is paid"}]
+ :frame/items
+  [{:item/id :fn-1 :item/frame :commerce-buy :item/bloom :remember :item/prompt "In Commerce_buy, who pays?" :item/answer "Buyer" :item/choices ["Seller" "Buyer" "Goods" "Money"]}
+   {:item/id :fn-2 :item/frame :commerce-buy :item/bloom :understand :item/prompt "'She bought a bike from Sam for $50.' The Goods are…" :item/answer "the bike" :item/choices ["Sam" "$50" "the bike" "She"]}
+   {:item/id :fn-3 :item/frame :commerce-buy :item/bloom :analyze :item/prompt "Which sentence evokes Commerce_buy, not Giving?" :item/answer "He paid Ana for the book" :item/choices ["He gave Ana the book" "He paid Ana for the book" "He showed Ana the book" "He lent Ana the book"]}]}

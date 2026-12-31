@@ -1,0 +1,7 @@
+(ns bloom.events.deck
+  (:require [re-dash.core :as rd]))
+(defn register! []
+  (rd/reg-event-db :event/deck-open
+    (fn [db [_ deck-id]] (assoc db :current-deck deck-id)))
+  (rd/reg-sub :sub/deck
+    (fn [db _] (first (filter #(= (:current-deck db) (:deck/id %)) (:decks db))))))

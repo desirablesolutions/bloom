@@ -1,0 +1,7 @@
+(ns bloom.schema.pack)
+(defn validate-manifest [m]
+  (let [errors (cond-> []
+                 (not (keyword? (:pack/id m))) (conj ":pack/id must be a keyword")
+                 (empty? (:frames m)) (conj ":frames must be non-empty")
+                 (some #(not (string? (:sha256 %))) (:frames m)) (conj "every frame needs :sha256"))]
+    {:valid? (empty? errors) :errors errors}))

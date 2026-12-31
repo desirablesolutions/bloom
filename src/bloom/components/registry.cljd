@@ -1,0 +1,25 @@
+(ns bloom.components.registry
+  "The interpreter resolves :ui/type through this registry. Unknown types
+   render empty-state with a debug message and log; they never crash."
+  (:require [bloom.components.deck-card :as deck-card]
+            [bloom.components.study-card :as study-card]
+            [bloom.components.empty-state :as empty]))
+
+(def renderers
+  {:deck-grid      (fn [props] (mapv #(deck-card/deck-card (assoc props :deck %)) (:decks props)))
+   :deck-header    (fn [props] (empty/empty-state {:message (:title props)}))
+   :frame-chip-row (fn [props] (:frames props))
+   :primary-cta    (fn [props] props)
+   :secondary-cta  (fn [props] props)
+   :study-card     (fn [props] (study-card/study-card props))
+   :quiz-card      (fn [props] props)
+   :match-board    (fn [props] props)
+   :deck-editor    (fn [props] props)
+   :empty-state    (fn [props] (empty/empty-state props))})
+
+(defn render [node props]
+  (let [renderer (get renderers (:ui/type node))]
+    (if renderer
+      (renderer (merge (:props node) props))
+      (do (println "[bloom] unknown :ui/type" (:ui/type node))
+          (empty/empty-state {:message (str "Unknown component: " (:ui/type node))})))))

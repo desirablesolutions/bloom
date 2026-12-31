@@ -1,0 +1,17 @@
+@Namespace bloom.types
+
+[#module types
+ [:role ::DomainTypes]
+ [:depends-on []]
+ [:props {:type/id keyword?}]
+ [:schema {:bloom-level #{:remember :understand :apply :analyze :evaluate :create}}]
+ [:data {:ids [:deck-id :frame-id :item-id :learner-id]}]
+
+ [#goal explicit-domain
+  [@::rules:always [ids-are-keywords] [bloom-levels-are-enumerated]]
+  [@::rules:never [stringly-typed-ids] [unbounded-bloom-strings]]]
+
+ [:jobs
+  [[:job :types-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

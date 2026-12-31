@@ -1,0 +1,18 @@
+(ns bloom.layouts.mobile-shell
+  (:require ["package:flutter/material.dart" :as m]))
+(defn mobile-shell [{:keys [title body selected on-nav]}]
+  (m/Scaffold
+   .appBar (m/AppBar .title (m/Text title) .elevation 0
+                     .backgroundColor (m/Color. 0xFFFFF7FB))
+   .body (m/SafeArea
+          .child (m/Center
+                  .child (m/ConstrainedBox
+                          .constraints (m/BoxConstraints. :maxWidth 480)
+                          .child body)))
+   .bottomNavigationBar
+   (m/NavigationBar
+    .selectedIndex selected
+    .onDestinationSelected on-nav
+    .destinations [(m/NavigationDestination .icon (m/Icon m/Icons.home_rounded) .label "Home")
+                   (m/NavigationDestination .icon (m/Icon m/Icons.style_rounded) .label "Study")
+                   (m/NavigationDestination .icon (m/Icon m/Icons.add_circle_rounded) .label "Create")])))

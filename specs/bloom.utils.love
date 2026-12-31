@@ -1,0 +1,17 @@
+@Namespace bloom.utils
+
+[#module utils
+ [:role ::PureHelpers]
+ [:depends-on [clojure.string]]
+ [:props {:util/id keyword?}]
+ [:schema {:util/id :keyword}]
+ [:data {:utils [:ids :collections :time]}]
+
+ [#goal no-hidden-state
+  [@::rules:always [pure-functions] [total-where-possible]]
+  [@::rules:never [utils-read-app-db] [utils-perform-io]]]
+
+ [:jobs
+  [[:job :utils-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

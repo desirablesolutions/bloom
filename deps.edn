@@ -1,0 +1,13 @@
+{:paths ["src" "resources" "specs"]
+ :deps {tensegritics/clojuredart
+        {:git/url "https://github.com/tensegritics/ClojureDart.git"
+         ;; pin to the latest stable SHA you verify locally:
+         ;;   git ls-remote https://github.com/tensegritics/ClojureDart.git HEAD
+         :sha "REPLACE_WITH_VERIFIED_SHA"}
+        net.clojars.htihospitality/re-dash {:mvn/version "1.2.1"}
+        borkdude/edamame
+        {:git/url "https://github.com/borkdude/edamame.git"
+         :sha "REPLACE_WITH_CLJD_PORT_SHA"}}
+ :aliases {:cljd {:main-opts ["-m" "cljd.build"]}
+           :cljd-web {:main-opts ["-m" "cljd.build" "--target" "web"]}}
+ :cljd/opts {:kind :flutter :main bloom.main}}

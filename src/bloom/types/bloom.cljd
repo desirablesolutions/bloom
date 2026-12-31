@@ -1,0 +1,12 @@
+(ns bloom.types.bloom
+  "Bloom's taxonomy as an enumerated ontology axis, not free strings.")
+(def levels [:remember :understand :apply :analyze :evaluate :create])
+(def level-rank (zipmap levels (range)))
+(defn level? [x] (contains? level-rank x))
+(defn next-level [x] (get levels (inc (level-rank x 0))))
+(defn gap
+  "How far mastery at `level` trails the level below it (0..1)."
+  [mastery level]
+  (let [idx (level-rank level 0)
+        below (if (zero? idx) 1.0 (get mastery (get levels (dec idx)) 0.0))]
+    (max 0.0 (- below (get mastery level 0.0)))))

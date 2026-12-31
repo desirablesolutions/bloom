@@ -1,0 +1,10 @@
+(ns bloom.controllers.bootstrap
+  "Orchestration only: call services/data, return {:db :effects}."
+  (:require [bloom.data.pack-reader :as pack-reader]
+            [bloom.data.deck-repository :as repo]))
+
+(defn boot [db pack-bytes-by-id]
+  (doseq [[_ bytes] pack-bytes-by-id]
+    (repo/register-pack! (pack-reader/open-pack bytes)))
+  {:db (assoc db :decks (repo/all-decks) :booted? true)
+   :effects [[:fx/log "bloom booted"]]})

@@ -1,0 +1,11 @@
+(ns bloom.events.quiz
+  (:require [re-dash.core :as rd]
+            [bloom.controllers.quiz :as quiz]))
+(defn register! []
+  (rd/reg-event-fx :event/quiz-start
+    (fn [{:keys [db]} [_ deck-id items seed]] (quiz/start-quiz db deck-id items seed)))
+  (rd/reg-event-fx :event/quiz-answer
+    (fn [{:keys [db]} [_ choice]] (quiz/answer db choice)))
+  (rd/reg-sub :sub/current-quiz-item
+    (fn [db _] (let [q (:quiz db)] (nth (:items q) (:index q) nil))))
+  (rd/reg-sub :sub/match-board (fn [db _] (:match db))))

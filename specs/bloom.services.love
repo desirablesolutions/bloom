@@ -1,0 +1,17 @@
+@Namespace bloom.services
+
+[#module services
+ [:role ::DomainServices]
+ [:depends-on [bloom.lib bloom.data bloom.types]]
+ [:props {:service/id keyword? :input map? :output map?}]
+ [:schema {:service/id :keyword}]
+ [:data {:services [:scheduler :study-queue :quiz-generator :match-generator]}]
+
+ [#goal pure-domain
+  [@::rules:always [services-are-deterministic-given-inputs] [scheduler-uses-fsrs]]
+  [@::rules:never [services-import-flutter] [services-read-global-state]]]
+
+ [:jobs
+  [[:job :services-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

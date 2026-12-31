@@ -1,0 +1,4 @@
+(ns bloom.data.pack-reader-web
+  "Web adapter: fetch the bundled .bloompack asset as bytes. No isolates
+   on web, so decoding stays chunked and lazy.")
+(defn read-pack-bytes [asset-path] (throw (ex-info "wired in main via rootBundle" {:asset asset-path})))

@@ -1,0 +1,17 @@
+@Namespace bloom.pages
+
+[#module pages
+ [:role ::Composition]
+ [:depends-on [bloom.layouts bloom.components bloom.hooks]]
+ [:props {:page/id keyword? :layout keyword? :body vector?}]
+ [:schema {:body [:vector :map]}]
+ [:data {:sources [[:query :decks] [:query :current-study-item]]}]
+
+ [#goal compose-dont-own
+  [@::rules:always [pages-compose-components] [pages-read-via-hooks]]
+  [@::rules:never [pages-mutate-data-directly]]]
+
+ [:jobs
+  [[:job :pages-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

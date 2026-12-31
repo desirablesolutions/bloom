@@ -1,0 +1,8 @@
+(ns bloom.security.path-guard)
+(defn safe-path? [p]
+  (and (string? p)
+       (not (.startsWith p "/"))
+       (not (.includes p ".."))))
+(defn guard-path [p]
+  (when-not (safe-path? p) (throw (ex-info "Unsafe pack path" {:path p})))
+  p)

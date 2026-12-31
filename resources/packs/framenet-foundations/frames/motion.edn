@@ -1,0 +1,11 @@
+{:frame/id :motion
+ :frame/title "Motion"
+ :frame/deck :framenet-foundations
+ :frame/elements
+  [{:fe/id :theme :label "Theme" :target "what moves" :lexical-unit "what moves"}
+   {:fe/id :source :label "Source" :target "where from" :lexical-unit "where from"}
+   {:fe/id :goal :label "Goal" :target "where to" :lexical-unit "where to"}
+   {:fe/id :path :label "Path" :target "route taken" :lexical-unit "route taken"}]
+ :frame/items
+  [{:item/id :fn-4 :item/frame :motion :item/bloom :remember :item/prompt "In Motion, the Goal is…" :item/answer "where to" :item/choices ["what moves" "where from" "where to" "route taken"]}
+   {:item/id :fn-5 :item/frame :motion :item/bloom :apply :item/prompt "'The cat ran from the porch to the garden.' Source = …" :item/answer "the porch" :item/choices ["the cat" "the garden" "the porch" "ran"]}]}

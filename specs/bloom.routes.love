@@ -1,0 +1,17 @@
+@Namespace bloom.routes
+
+[#module routes
+ [:role ::Navigation]
+ [:depends-on [bloom.screens bloom.runtime]]
+ [:props {:route/id keyword? :path string? :screen keyword?}]
+ [:schema {:path [:regex "^/"] :screen :keyword}]
+ [:data {:routes "resources/program/bloom.program.edn"}]
+
+ [#goal deterministic-routes
+  [@::rules:always [route-table-derived-from-program] [unknown-route-falls-back-home]]
+  [@::rules:never [route-logic-in-widgets]]]
+
+ [:jobs
+  [[:job :routes-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

@@ -1,0 +1,23 @@
+(ns bloom.main
+  (:require ["package:flutter/material.dart" :as m]
+            [cljd.flutter :as f]
+            [bloom.runtime.interpreter :as runtime]
+            [bloom.events.app :as app-events]
+            [bloom.ui.theme :as theme]
+            [bloom.screens.home :as home]))
+
+(defn register-all!
+  "Every re-dash registration happens inside a function called from main.
+   Root-level registrations can be dropped by Dart tree shaking."
+  []
+  (app-events/register!)
+  (runtime/register!))
+
+(defn main []
+  (register-all!)
+  (m/runApp
+   (m/MaterialApp
+    .title "Bloom"
+    .debugShowCheckedModeBanner false
+    .theme (theme/theme)
+    .home (f/widget :context context (home/screen {})))))

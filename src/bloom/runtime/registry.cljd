@@ -1,0 +1,25 @@
+(ns bloom.runtime.registry
+  "Maps DSL tags to functions. Adding a screen or action = adding a DSL
+   form and a handler here, not editing a monolith."
+  (:require [bloom.components.registry :as components]
+            [bloom.actions.navigation :as nav]
+            [bloom.actions.study :as study-actions]
+            [bloom.actions.editor :as editor-actions]))
+
+(def action-handlers
+  {:action/nav-deck    nav/nav-deck
+   :action/start-study study-actions/start-study
+   :action/start-quiz  study-actions/start-quiz
+   :action/start-match study-actions/start-match
+   :action/reveal      study-actions/reveal
+   :action/grade       study-actions/grade
+   :action/quiz-answer study-actions/quiz-answer
+   :action/match-select study-actions/match-select
+   :action/save-deck   editor-actions/save-deck})
+
+(defn action-handler [action-type] (get action-handlers action-type))
+
+(defn render-node [node props]
+  (components/render node props))
+
+(defn register! [] :registered)

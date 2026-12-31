@@ -1,0 +1,5 @@
+(ns bloom.schema.learner)
+(defn empty-learner [deck-id]
+  {:learner/deck-id deck-id :learner/cards {} :learner/updated-at nil})
+(defn valid-learner? [l]
+  (and (keyword? (:learner/deck-id l)) (map? (:learner/cards l))))

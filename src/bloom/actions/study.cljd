@@ -1,0 +1,14 @@
+(ns bloom.actions.study
+  (:require [bloom.controllers.study :as study]
+            [bloom.controllers.quiz :as quiz]))
+(defn start-study [{:keys [db]} {:keys [deck-id items learner]}]
+  (study/start-study db deck-id items learner))
+(defn reveal [{:keys [db]} _] (study/reveal db))
+(defn grade [{:keys [db]} {:keys [rating]}] (study/grade db rating))
+(defn start-quiz [{:keys [db]} {:keys [deck-id items seed]}]
+  (quiz/start-quiz db deck-id items seed))
+(defn start-match [{:keys [db]} {:keys [deck-id frame seed]}]
+  (quiz/start-match db deck-id frame seed))
+(defn quiz-answer [{:keys [db]} {:keys [choice]}] (quiz/answer db choice))
+(defn match-select [{:keys [db]} {:keys [tile]}]
+  {:db (assoc-in db [:match :selected] tile) :effects []})

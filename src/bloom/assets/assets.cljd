@@ -1,0 +1,7 @@
+(ns bloom.assets.assets)
+(def program-path "resources/program/bloom.program.edn")
+(def pack-paths {:spanish-basics "resources/packs/spanish-basics.bloompack"
+                 :french-cafe "resources/packs/french-cafe.bloompack"
+                 :framenet-foundations "resources/packs/framenet-foundations.bloompack"})
+(def fonts ["assets/fonts/Nunito-Regular.ttf" "assets/fonts/Nunito-Bold.ttf"
+            "assets/fonts/Baloo2-Bold.ttf"])

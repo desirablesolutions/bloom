@@ -1,0 +1,17 @@
+@Namespace bloom.lib
+
+[#module lib
+ [:role ::PortsToDartLibraries]
+ [:depends-on [bloom.security]]
+ [:props {:lib/id keyword? :adapter fn?}]
+ [:schema {:lib/id #{:fsrs :edn :archive :hash}}]
+ [:data {:libs [:fsrs :edn :archive :hash]}]
+
+ [#goal thin-adapters
+  [@::rules:always [single-responsibility-per-adapter] [errors-returned-as-data]]
+  [@::rules:never [domain-code-imports-dart-packages]]]
+
+ [:jobs
+  [[:job :lib-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

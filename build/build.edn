@@ -1,0 +1,6 @@
+{:project "bloom" :source "src" :resources ["resources" "assets"]
+ :targets {:web   {:compile ["clojure" "-M:cljd" "compile"] :build ["flutter" "build" "web" "--release"]}
+           :linux {:compile ["clojure" "-M:cljd" "compile"] :build ["flutter" "build" "linux" "--release"]}
+           :ios   {:compile ["clojure" "-M:cljd" "compile"] :build ["flutter" "build" "ios" "--release" "--no-codesign"]}}
+ :preflight [{:id :deps :cmd ["clojure" "-M:cljd" "deps"]}
+             {:id :pub  :cmd ["flutter" "pub" "get"]}]}

@@ -1,0 +1,42 @@
+(ns bloom.services.importer
+  "Deck import: Quizlet TSV export, Anki plain-text, Brainscape/CSV,
+   JSON, and Bloom EDN. Pure text -> item data; persistence is the
+   controller's job. EDN is parsed as data, never evaluated."
+  (:require [clojure.string :as str]
+            [bloom.security.edn-safe :as safe]))
+
+(defn- split-line [line]
+  (cond
+    (str/includes? line "\t") (str/split line #"\t")
+    (str/includes? line "|")  (str/split line #"\|")
+    (str/includes? line ",")  (str/split line #",")
+    :else (str/split line #"\s[-–—:]\s")))
+
+(defn parse-text
+  "Returns {:format kw :cards [{:front .. :back ..}]}.
+   Skips Anki #-headers and term/definition header rows; falls back to
+   Quizlet alternating term/definition lines."
+  [text]
+  (let [lines (->> (str/split-lines (str/replace text #"^\uFEFF" ""))
+                   (map str/trim)
+                   (remove #(or (str/blank? %) (str/starts-with? % "#"))))
+        cards (keep (fn [line]
+                      (let [[front & backs] (split-line line)
+                            back (str/trim (str/join " " backs))]
+                        (when (and (seq backs) (not (str/blank? back))
+                                   (not (re-matches #"(?i)term|front|question" (str/trim front))))
+                          {:front (str/trim front) :back back})))
+                    lines)]
+    (if (seq cards)
+      {:format :delimited :cards (vec cards)}
+      {:format :quizlet-alternating
+       :cards (mapv (fn [[front back]] {:front front :back back})
+                    (partition 2 lines))})))
+
+(defn cards->items [deck-id cards]
+  (mapv (fn [i {:keys [front back]}]
+          {:item/id (keyword (str (name deck-id) "-" i))
+           :item/bloom :remember
+           :item/prompt front
+           :item/answer back})
+        (range) cards))

@@ -1,0 +1,9 @@
+(ns bloom.actions.editor
+  (:require [bloom.data.deck-repository :as repo]
+            [bloom.utils.ids :as ids]))
+(defn save-deck [{:keys [db]} {:keys [title items]}]
+  (let [deck {:deck/id (keyword (ids/slug title)) :deck/title title
+              :deck/source :local :deck/items items}]
+    (repo/save-local-deck! deck)
+    {:db (assoc db :decks (repo/all-decks))
+     :effects [[:fx/persist deck] [:fx/navigate {:route/id :home}]]}))

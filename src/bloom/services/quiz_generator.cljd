@@ -1,0 +1,24 @@
+(ns bloom.services.quiz-generator
+  "Quiz is a view over the same item pool, not a second content model."
+  (:require [bloom.utils.collections :as coll]
+            [bloom.types.bloom]))
+
+(defn quiz-item [item seed]
+  (let [choices (vec (distinct (:item/choices item)))
+        choices (if (some #{(:item/answer item)} choices)
+                  choices
+                  (conj (vec (take 3 choices)) (:item/answer item)))]
+    {:quiz/item-id (:item/id item)
+     :quiz/prompt (:item/prompt item)
+     :quiz/answer (:item/answer item)
+     :quiz/choices (coll/shuffle-seeded (take 4 choices) seed)
+     :quiz/bloom (:item/bloom item)}))
+
+(defn quiz [items seed]
+  (mapv (fn [i item] (quiz-item item (+ seed i))) (range) items))
+
+(defn correct? [quiz-item choice] (= choice (:quiz/answer quiz-item)))
+
+(defn difficulty [item]
+  (let [rank (bloom.types.bloom/level-rank (:item/bloom item) 0)]
+    (cond (>= rank 3) :stretch (>= rank 1) :growing :else :warm-up)))

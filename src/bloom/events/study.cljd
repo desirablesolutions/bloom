@@ -1,0 +1,14 @@
+(ns bloom.events.study
+  (:require [re-dash.core :as rd]
+            [bloom.controllers.study :as study]))
+(defn register! []
+  (rd/reg-event-fx :event/study-start
+    (fn [{:keys [db]} [_ deck-id items learner]]
+      (study/start-study db deck-id items learner)))
+  (rd/reg-event-fx :event/study-reveal
+    (fn [{:keys [db]} _] (study/reveal db)))
+  (rd/reg-event-fx :event/study-grade
+    (fn [{:keys [db]} [_ item-id grade]] (study/grade db grade)))
+  (rd/reg-sub :sub/study-queue (fn [db _] (get-in db [:study :queue])))
+  (rd/reg-sub :sub/current-study-item
+    (fn [db _] (let [s (:study db)] (nth (:queue s) (:index s) nil)))))

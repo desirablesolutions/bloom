@@ -1,0 +1,32 @@
+(ns bloom.controllers.study
+  (:require [bloom.services.study-queue :as queue]
+            [bloom.services.scheduler :as scheduler]
+            [bloom.services.progress :as progress]
+            [bloom.utils.time :as time]))
+
+(defn start-study [db deck-id items learner]
+  {:db (assoc db :study {:deck-id deck-id
+                         :queue (queue/build-queue items learner {:now-iso (time/now-iso)})
+                         :index 0 :revealed? false :phase :prompt})
+   :effects []})
+
+(defn reveal [db] {:db (assoc-in db [:study :revealed?] true) :effects []})
+
+(defn grade [db rating-kw]
+  (let [study (:study db)
+        item (nth (:queue study) (:index study) nil)
+        learner (get-in db [:learners (:deck-id study)])
+        card (get-in learner [:learner/cards (:item/id item)] {})
+        graded (-> card
+                   (scheduler/grade rating-kw)
+                   (progress/update-mastery (:item/bloom item)
+                                            (contains? #{:good :easy} rating-kw)))
+        learner' (assoc-in learner [:learner/cards (:item/id item)] graded)
+        next-index (inc (:index study))
+        done? (>= next-index (count (:queue study)))]
+    {:db (-> db
+             (assoc-in [:learners (:deck-id study)] learner')
+             (assoc-in [:study :index] next-index)
+             (assoc-in [:study :revealed?] false)
+             (assoc-in [:study :phase] (if done? :complete :prompt)))
+     :effects [[:fx/persist learner']]}))

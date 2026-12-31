@@ -1,0 +1,5 @@
+(ns bloom.types.ids)
+(defn deck-id? [x] (keyword? x))
+(defn frame-id? [x] (keyword? x))
+(defn item-id? [x] (keyword? x))
+(defn ->id [s] (keyword s))

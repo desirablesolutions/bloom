@@ -1,0 +1,17 @@
+@Namespace bloom.actions
+
+[#module actions
+ [:role ::IntentConstructors]
+ [:depends-on [bloom.types]]
+ [:props {:action/type keyword? :payload map?}]
+ [:schema {:action/type :keyword :payload :map}]
+ [:data {:actions [[:action/nav-deck] [:action/start-study] [:action/grade]]}]
+
+ [#goal typed-intents
+  [@::rules:always [actions-are-pure-data] [payload-validated-before-dispatch]]
+  [@::rules:never [actions-perform-side-effects]]]
+
+ [:jobs
+  [[:job :actions-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

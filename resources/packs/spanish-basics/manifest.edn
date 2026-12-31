@@ -1,0 +1,11 @@
+{:pack/id :spanish-basics
+ :pack/version 1
+ :title "Spanish Basics"
+ :subtitle "Greetings, café & getting around"
+ :emoji "🌸"
+ :theme {:accent "#FF8FAB" :surface "#FFF7FB"}
+ :frames
+ [{:id :greeting :title "Greetings" :path "frames/greeting.edn" :sha256 "2ff2389a6f5e6cacb4d1c8bab4f285a8e9791145c809e62a02451598239b4aa3"}
+  {:id :cafe :title "At the café" :path "frames/cafe.edn" :sha256 "aa789b78c121bf58204e8dabe3d9b946549ed1532dc920d6f8ba436903b166c0"}
+  {:id :directions :title "Getting around" :path "frames/directions.edn" :sha256 "e1df4cab1176cfb25f8d4445c7639140c30a1bfa113a9fac0fee99e097945db4"}]
+ :item-index "items.edn"}

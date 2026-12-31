@@ -1,0 +1,17 @@
+@Namespace bloom.schema
+
+[#module schema
+ [:role ::Validation]
+ [:depends-on [bloom.types]]
+ [:props {:schema/id keyword? :validator fn?}]
+ [:schema {:schema/id :keyword}]
+ [:data {:schemas [:program :pack :manifest :item :learner]}]
+
+ [#goal validate-at-boundary
+  [@::rules:always [validate-program-before-boot] [validate-pack-before-read]]
+  [@::rules:never [render-unvalidated-data]]]
+
+ [:jobs
+  [[:job :schema-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

@@ -1,0 +1,10 @@
+{:pack/id :french-cafe
+ :pack/version 1
+ :title "French Café"
+ :subtitle "Order like a local in Paris"
+ :emoji "🥐"
+ :theme {:accent "#B8E0D2" :surface "#FFF7FB"}
+ :frames
+ [{:id :ordering :title "Ordering" :path "frames/ordering.edn" :sha256 "935c57183791e3506c3a744c006c630e613b45e16ae45722df0234a1ce49391c"}
+  {:id :politeness :title "Politeness" :path "frames/politeness.edn" :sha256 "14ac4fc9e3df73bbc9408e8ed3b224483d1435a6f7c9321360e8d10dcdbd4eaf"}]
+ :item-index "items.edn"}

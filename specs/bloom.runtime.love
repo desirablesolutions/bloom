@@ -1,0 +1,17 @@
+@Namespace bloom.runtime
+
+[#module runtime
+ [:role ::Interpreter]
+ [:depends-on [bloom.schema bloom.security bloom.events bloom.controllers]]
+ [:props {:program map? :registry map?}]
+ [:schema {:program/id keyword? :program/version int?}]
+ [:data {:program "resources/program/bloom.program.edn"}]
+
+ [#goal no-eval
+  [@::rules:always [edn-is-data] [schema-validated-before-render]]
+  [@::rules:never [runtime-eval] [unvalidated-program-execution]]]
+
+ [:jobs
+  [[:job :runtime-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

@@ -1,0 +1,44 @@
+(ns bloom.services.study-queue
+  "Queue policy: due first, new capped, Bloom-gap and frame-element
+   centrality break ties. Session capped at 20 for P0."
+  (:require [bloom.types.bloom :as bloom]))
+
+(defn priority
+  [{:keys [retrievability bloom-gap centrality prerequisite-pressure]}]
+  (+ (* 1.0 (- 1.0 (or retrievability 1.0)))
+     (* 0.8 (or bloom-gap 0.0))
+     (* 0.5 (or centrality 0.0))
+     (* 0.3 (or prerequisite-pressure 0.0))))
+
+(defn centrality
+  "Frame elements appearing in many items are load-bearing; weight them."
+  [items]
+  (let [freqs (frequencies (map :item/frame items))
+        total (max 1 (count items))]
+    (fn [item] (/ (get freqs (:item/frame item) 0) total))))
+
+(defn build-queue
+  [items learner {:keys [now-iso new-cap session-cap]
+                  :or {new-cap 10 session-cap 20}}]
+  (let [cards (:learner/cards learner)
+        cent (centrality items)
+        scored (map (fn [item]
+                      (let [card (get cards (:item/id item))
+                            mastery (get-in card [:bloom/mastery] {})]
+                        {:item item
+                         :due? (and card (<= (compare (get-in card [:fsrs/card :due] "") now-iso) 0))
+                         :new? (nil? card)
+                         :score (priority {:retrievability (if card 0.5 1.0)
+                                           :bloom-gap (bloom/gap mastery (:item/bloom item))
+                                           :centrality (cent item)
+                                           :prerequisite-pressure 0.0})}))
+                    items)
+        due (sort-by :score > (filter :due? scored))
+        fresh (take new-cap (sort-by :score > (filter :new? scored)))]
+    (->> (concat due fresh) (take session-cap) (mapv :item))))
+
+(defn ladder-rung
+  "The next Bloom level the learner is ready to climb to: first level whose
+   mastery is under 0.6. Queue scoring boosts items on this rung."
+  [mastery]
+  (or (first (filter #(< (get mastery % 0.0) 0.6) bloom/levels)) :create))

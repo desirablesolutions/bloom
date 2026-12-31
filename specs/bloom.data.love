@@ -1,0 +1,17 @@
+@Namespace bloom.data
+
+[#module data
+ [:role ::PersistenceAndPackReading]
+ [:depends-on [bloom.schema bloom.security bloom.lib]]
+ [:props {:source keyword? :path string?}]
+ [:schema {:pack/id keyword? :frames vector?}]
+ [:data {:pack "resources/packs/spanish-basics.bloompack" :store "shared_preferences"}]
+
+ [#goal lazy-local-data
+  [@::rules:always [manifest-before-frame] [learner-state-persisted]]
+  [@::rules:never [eager-load-all-frames] [network-required]]]
+
+ [:jobs
+  [[:job :data-contract
+    [:input {:props :map}]
+    [:output {:result :any}]]]]]

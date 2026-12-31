@@ -1,0 +1,21 @@
+(ns bloom.services.scheduler
+  "Domain scheduling over bloom.lib.fsrs. Pure given (card, rating, now)."
+  (:require [bloom.lib.fsrs :as fsrs]
+            [bloom.utils.time :as time]))
+
+(defonce ^:private sched (delay (fsrs/scheduler)))
+
+(defn grade
+  "Grade one item; returns updated learner card data with next due date."
+  [learner-card rating-kw]
+  (let [card (or (:fsrs/native learner-card) (fsrs/new-card))
+        {:keys [card review-log]} (fsrs/review @sched card rating-kw)]
+    (assoc learner-card
+           :fsrs/native card
+           :fsrs/card (fsrs/card->data card)
+           :fsrs/last-review (str review-log)
+           :learner/graded-at (time/now-iso))))
+
+(defn due-cards [learner now-iso]
+  (filter (fn [[_ c]] (fsrs/due? (:fsrs/card c) now-iso))
+          (:learner/cards learner)))

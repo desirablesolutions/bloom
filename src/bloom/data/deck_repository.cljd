@@ -1,0 +1,16 @@
+(ns bloom.data.deck-repository
+  "Decks come from packs (read-only) and the editor (local EDN, writable).
+   One repository surface for both; screens never touch packs directly.")
+(defonce ^:private packs (atom {}))
+(defonce ^:private local-decks (atom {}))
+(defn register-pack! [pack] (swap! packs assoc (get-in pack [:manifest :pack/id]) pack))
+(defn save-local-deck! [deck] (swap! local-decks assoc (:deck/id deck) deck) deck)
+(defn all-decks []
+  (concat (map (fn [[id pack]] {:deck/id id
+                                :deck/title (get-in pack [:manifest :title])
+                                :deck/subtitle (get-in pack [:manifest :subtitle])
+                                :deck/accent (get-in pack [:manifest :theme :accent])
+                                :deck/source :pack})
+               @packs)
+          (vals @local-decks)))
+(defn deck [deck-id] (first (filter #(= deck-id (:deck/id %)) (all-decks))))

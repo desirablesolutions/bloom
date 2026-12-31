@@ -1,0 +1,22 @@
+(ns bloom.data.pack-reader
+  "Manifest first, frame on demand. Home never eager-loads frames."
+  (:require [bloom.lib.archive :as archive]
+            [bloom.lib.edn :as edn]
+            [bloom.security.pack-guard :as guard]
+            [bloom.security.path-guard :as path-guard]))
+
+(defn open-pack [bytes]
+  (let [arc (archive/open-zip bytes)
+        manifest (-> (archive/read-entry arc "manifest.edn")
+                     edn/read-edn
+                     guard/guard-manifest)]
+    {:archive arc :manifest manifest}))
+
+(defn frame-ids [pack] (mapv :id (get-in pack [:manifest :frames])))
+
+(defn load-frame
+  "Decompresses exactly one frame file, when a screen actually needs it."
+  [pack frame-id]
+  (let [entry (first (filter #(= frame-id (:id %)) (get-in pack [:manifest :frames])))]
+    (path-guard/guard-path (:path entry))
+    (-> (archive/read-entry (:archive pack) (:path entry)) edn/read-edn)))

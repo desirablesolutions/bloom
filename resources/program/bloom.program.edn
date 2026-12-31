@@ -1,0 +1,31 @@
+{:program/id :bloom/bootstrap
+ :program/version 1
+ :routes
+ [{:route/id :home  :path "/"                :screen :home   :layout :mobile-shell}
+  {:route/id :deck  :path "/deck/:deck-id"  :screen :deck   :layout :mobile-shell}
+  {:route/id :study :path "/study/:deck-id" :screen :study  :layout :focus}
+  {:route/id :quiz  :path "/quiz/:deck-id"  :screen :quiz   :layout :focus}
+  {:route/id :match :path "/match/:deck-id" :screen :match  :layout :focus}
+  {:route/id :edit  :path "/edit/:deck-id"  :screen :editor :layout :mobile-shell}
+  {:route/id :learn :path "/learn/:deck-id" :screen :learn :layout :focus}
+  {:route/id :flashcards :path "/flashcards/:deck-id" :screen :flashcards :layout :focus}
+  {:route/id :import :path "/import" :screen :import :layout :mobile-shell}
+  {:route/id :sitemap :path "/sitemap" :screen :sitemap :layout :mobile-shell}]
+ :screens
+ {:home   {:title "Bloom" :subtitle "Grow a little every day"
+           :body [{:ui/type :deck-grid :props {:source [:query :decks] :on-open [:action/nav-deck]}}]}
+  :deck   {:params [:deck-id]
+           :body [{:ui/type :deck-header :props {:source [:query :deck]}}
+                  {:ui/type :frame-chip-row :props {:source [:query :frames]}}
+                  {:ui/type :primary-cta :props {:label "Start study" :on-press [:action/start-study]}}
+                  {:ui/type :secondary-cta :props {:label "Quiz me" :on-press [:action/start-quiz]}}
+                  {:ui/type :secondary-cta :props {:label "Match" :on-press [:action/start-match]}}]}
+  :study  {:body [{:ui/type :study-card :props {:source [:query :current-study-item]
+                                                :on-reveal [:action/reveal] :on-grade [:action/grade]}}]}
+  :quiz   {:body [{:ui/type :quiz-card :props {:source [:query :current-quiz-item]
+                                               :on-answer [:action/quiz-answer]}}]}
+  :match  {:body [{:ui/type :match-board :props {:source [:query :match-board]
+                                                 :on-select [:action/match-select]}}]}
+  :editor {:body [{:ui/type :deck-editor :props {:source [:query :deck-draft]
+                                                 :on-save [:action/save-deck]}}]}}
+ :packs [:spanish-basics :french-cafe :framenet-foundations]}

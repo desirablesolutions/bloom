@@ -1,0 +1,17 @@
+(ns bloom.components.quiz-choice
+  (:require ["package:flutter/material.dart" :as m]))
+(defn quiz-choice [{:keys [label state on-press]}]
+  ;; state: :idle | :correct | :wrong
+  (m/Padding
+   .padding (m/EdgeInsets.only :bottom 12)
+   .child (m/FilledButton
+           .onPressed on-press
+           .style (m/FilledButton.styleFrom
+                   .backgroundColor (case state
+                                      :correct (m/Color. 0xFFB8E0D2)
+                                      :wrong (m/Color. 0xFFFFC9C9)
+                                      (m/Color. 0xFFFFFFFF))
+                   .foregroundColor (m/Color. 0xFF3D2C3E)
+                   .shape (m/RoundedRectangleBorder
+                           .borderRadius (m/BorderRadius.circular 24)))
+           .child (m/Text label))))

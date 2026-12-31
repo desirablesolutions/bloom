@@ -1,0 +1,10 @@
+(ns bloom.lib.archive
+  "Thin port over Dart `archive`. The directory is read without decoding
+   entry data; entries decompress only when asked (lazy per-frame loads)."
+  (:require ["package:archive/archive.dart" :as archive]))
+
+(defn open-zip [bytes] (archive/ZipDecoder.decodeBytes bytes))
+(defn entry-names [arc] (mapv #(.-name %) (.-files arc)))
+(defn read-entry [arc name]
+  (when-let [f (.findFile arc name)]
+    (.-content f)))

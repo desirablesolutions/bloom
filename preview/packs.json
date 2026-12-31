@@ -1,0 +1,429 @@
+[
+ {
+  "id": "spanish-basics",
+  "title": "Spanish Basics",
+  "sub": "Greetings, café & getting around",
+  "accent": "#FF8FAB",
+  "emoji": "🌸",
+  "frames": [
+   {
+    "id": "greeting",
+    "title": "Greetings",
+    "fes": [
+     {
+      "id": "hello",
+      "label": "Hello",
+      "target": "Hola"
+     },
+     {
+      "id": "goodbye",
+      "label": "Goodbye",
+      "target": "Adiós"
+     },
+     {
+      "id": "thank-you",
+      "label": "Thank you",
+      "target": "Gracias"
+     },
+     {
+      "id": "please",
+      "label": "Please",
+      "target": "Por favor"
+     }
+    ],
+    "items": [
+     {
+      "id": "greet-1",
+      "bloom": "remember",
+      "prompt": "How do you say 'Hello'?",
+      "answer": "Hola",
+      "choices": [
+       "Hola",
+       "Adiós",
+       "Gracias",
+       "Por favor"
+      ]
+     },
+     {
+      "id": "greet-2",
+      "bloom": "understand",
+      "prompt": "Which greeting would you use when leaving?",
+      "answer": "Adiós",
+      "choices": [
+       "Hola",
+       "Adiós",
+       "Gracias",
+       "Buenos días"
+      ]
+     },
+     {
+      "id": "greet-3",
+      "bloom": "apply",
+      "prompt": "A barista hands you your coffee. You say…",
+      "answer": "Gracias",
+      "choices": [
+       "Hola",
+       "Gracias",
+       "Adiós",
+       "Perdón"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cafe",
+    "title": "At the café",
+    "fes": [
+     {
+      "id": "coffee",
+      "label": "Coffee",
+      "target": "Café"
+     },
+     {
+      "id": "water",
+      "label": "Water",
+      "target": "Agua"
+     },
+     {
+      "id": "bill",
+      "label": "The bill",
+      "target": "La cuenta"
+     },
+     {
+      "id": "table",
+      "label": "Table",
+      "target": "Mesa"
+     }
+    ],
+    "items": [
+     {
+      "id": "cafe-1",
+      "bloom": "remember",
+      "prompt": "How do you say 'Water'?",
+      "answer": "Agua",
+      "choices": [
+       "Café",
+       "Agua",
+       "Mesa",
+       "La cuenta"
+      ]
+     },
+     {
+      "id": "cafe-2",
+      "bloom": "apply",
+      "prompt": "You're done and want to pay. You ask for…",
+      "answer": "La cuenta",
+      "choices": [
+       "La mesa",
+       "El café",
+       "La cuenta",
+       "El agua"
+      ]
+     },
+     {
+      "id": "cafe-3",
+      "bloom": "analyze",
+      "prompt": "Which word is NOT something you drink?",
+      "answer": "Mesa",
+      "choices": [
+       "Café",
+       "Agua",
+       "Mesa",
+       "Té"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "directions",
+    "title": "Getting around",
+    "fes": [
+     {
+      "id": "left",
+      "label": "Left",
+      "target": "Izquierda"
+     },
+     {
+      "id": "right",
+      "label": "Right",
+      "target": "Derecha"
+     },
+     {
+      "id": "near",
+      "label": "Near",
+      "target": "Cerca"
+     },
+     {
+      "id": "far",
+      "label": "Far",
+      "target": "Lejos"
+     }
+    ],
+    "items": [
+     {
+      "id": "dir-1",
+      "bloom": "remember",
+      "prompt": "How do you say 'Left'?",
+      "answer": "Izquierda",
+      "choices": [
+       "Derecha",
+       "Izquierda",
+       "Cerca",
+       "Lejos"
+      ]
+     },
+     {
+      "id": "dir-2",
+      "bloom": "understand",
+      "prompt": "'Está cerca' means it is…",
+      "answer": "Near",
+      "choices": [
+       "Far",
+       "Near",
+       "Left",
+       "Closed"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "french-cafe",
+  "title": "French Café",
+  "sub": "Order like a local in Paris",
+  "accent": "#B8E0D2",
+  "emoji": "🥐",
+  "frames": [
+   {
+    "id": "ordering",
+    "title": "Ordering",
+    "fes": [
+     {
+      "id": "croissant",
+      "label": "Croissant",
+      "target": "Un croissant"
+     },
+     {
+      "id": "coffee",
+      "label": "Coffee",
+      "target": "Un café"
+     },
+     {
+      "id": "please",
+      "label": "Please",
+      "target": "S'il vous plaît"
+     },
+     {
+      "id": "thanks",
+      "label": "Thank you",
+      "target": "Merci"
+     }
+    ],
+    "items": [
+     {
+      "id": "fr-1",
+      "bloom": "remember",
+      "prompt": "How do you say 'Thank you'?",
+      "answer": "Merci",
+      "choices": [
+       "Bonjour",
+       "Merci",
+       "Au revoir",
+       "Oui"
+      ]
+     },
+     {
+      "id": "fr-2",
+      "bloom": "apply",
+      "prompt": "You want a coffee, politely: 'Un café, …'",
+      "answer": "S'il vous plaît",
+      "choices": [
+       "Merci beaucoup",
+       "S'il vous plaît",
+       "Au revoir",
+       "Bonsoir"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "politeness",
+    "title": "Politeness",
+    "fes": [
+     {
+      "id": "hello",
+      "label": "Hello",
+      "target": "Bonjour"
+     },
+     {
+      "id": "goodbye",
+      "label": "Goodbye",
+      "target": "Au revoir"
+     },
+     {
+      "id": "sorry",
+      "label": "Sorry",
+      "target": "Pardon"
+     },
+     {
+      "id": "yes",
+      "label": "Yes",
+      "target": "Oui"
+     }
+    ],
+    "items": [
+     {
+      "id": "fr-3",
+      "bloom": "remember",
+      "prompt": "How do you say 'Hello' (daytime)?",
+      "answer": "Bonjour",
+      "choices": [
+       "Bonsoir",
+       "Bonjour",
+       "Merci",
+       "Pardon"
+      ]
+     },
+     {
+      "id": "fr-4",
+      "bloom": "understand",
+      "prompt": "Someone bumps into you and says 'Pardon!' They mean…",
+      "answer": "Sorry",
+      "choices": [
+       "Hello",
+       "Thanks",
+       "Sorry",
+       "Goodbye"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "framenet-foundations",
+  "title": "FrameNet Foundations",
+  "sub": "The ontology behind Bloom itself",
+  "accent": "#FFD6A5",
+  "emoji": "🧠",
+  "frames": [
+   {
+    "id": "commerce-buy",
+    "title": "Commerce_buy",
+    "fes": [
+     {
+      "id": "buyer",
+      "label": "Buyer",
+      "target": "the one who pays"
+     },
+     {
+      "id": "goods",
+      "label": "Goods",
+      "target": "what is bought"
+     },
+     {
+      "id": "seller",
+      "label": "Seller",
+      "target": "the one who sells"
+     },
+     {
+      "id": "money",
+      "label": "Money",
+      "target": "what is paid"
+     }
+    ],
+    "items": [
+     {
+      "id": "fn-1",
+      "bloom": "remember",
+      "prompt": "In Commerce_buy, who pays?",
+      "answer": "Buyer",
+      "choices": [
+       "Seller",
+       "Buyer",
+       "Goods",
+       "Money"
+      ]
+     },
+     {
+      "id": "fn-2",
+      "bloom": "understand",
+      "prompt": "'She bought a bike from Sam for $50.' The Goods are…",
+      "answer": "the bike",
+      "choices": [
+       "Sam",
+       "$50",
+       "the bike",
+       "She"
+      ]
+     },
+     {
+      "id": "fn-3",
+      "bloom": "analyze",
+      "prompt": "Which sentence evokes Commerce_buy, not Giving?",
+      "answer": "He paid Ana for the book",
+      "choices": [
+       "He gave Ana the book",
+       "He paid Ana for the book",
+       "He showed Ana the book",
+       "He lent Ana the book"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "motion",
+    "title": "Motion",
+    "fes": [
+     {
+      "id": "theme",
+      "label": "Theme",
+      "target": "what moves"
+     },
+     {
+      "id": "source",
+      "label": "Source",
+      "target": "where from"
+     },
+     {
+      "id": "goal",
+      "label": "Goal",
+      "target": "where to"
+     },
+     {
+      "id": "path",
+      "label": "Path",
+      "target": "route taken"
+     }
+    ],
+    "items": [
+     {
+      "id": "fn-4",
+      "bloom": "remember",
+      "prompt": "In Motion, the Goal is…",
+      "answer": "where to",
+      "choices": [
+       "what moves",
+       "where from",
+       "where to",
+       "route taken"
+      ]
+     },
+     {
+      "id": "fn-5",
+      "bloom": "apply",
+      "prompt": "'The cat ran from the porch to the garden.' Source = …",
+      "answer": "the porch",
+      "choices": [
+       "the cat",
+       "the garden",
+       "the porch",
+       "ran"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

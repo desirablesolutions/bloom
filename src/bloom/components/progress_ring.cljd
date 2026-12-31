@@ -1,0 +1,13 @@
+(ns bloom.components.progress-ring
+  (:require ["package:flutter/material.dart" :as m]))
+(defn progress-ring [{:keys [value]}]
+  (m/SizedBox
+   .width 56 .height 56
+   .child (m/Stack
+           .alignment m/Alignment.center
+           .children [(m/CircularProgressIndicator
+                       .value value .strokeWidth 7
+                       .backgroundColor (m/Color. 0xFFFFE5EC)
+                       .valueColor (m/AlwaysStoppedAnimation. (m/Color. 0xFFFF8FAB)))
+                      (m/Text (str (int (* 100 value)) "%")
+                              .style (m/TextStyle .fontWeight m/FontWeight.w800 .fontSize 12))])))

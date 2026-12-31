@@ -1,0 +1,9 @@
+(ns bloom.security.edn-safe
+  "EDN is data, never code. Parsing goes through edamame with location
+   metadata; reader-eval forms are rejected outright."
+  (:require [edamame.core :as edamame]))
+
+(defn parse-edn [s]
+  (when (or (.includes s "#=") (.includes s "#inst"))
+    (throw (ex-info "Forbidden reader form in EDN" {})))
+  (edamame/parse-string s {:all true :location? true}))

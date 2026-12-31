@@ -1,0 +1,29 @@
+(ns bloom.lib.fsrs
+  "The only namespace that touches Dart FSRS interop.
+   Uses package:fsrs Scheduler / Card / Rating; we do not reimplement SRS."
+  (:require ["package:fsrs/fsrs.dart" :as fsrs]))
+
+(defn scheduler [] (fsrs/Scheduler.))
+(defn new-card [] (fsrs/Card.))
+
+(def ratings
+  {:again fsrs/Rating.again
+   :hard  fsrs/Rating.hard
+   :good  fsrs/Rating.good
+   :easy  fsrs/Rating.easy})
+
+(defn review
+  "Returns {:card .. :review-log ..} as plain data for the domain."
+  [sched card rating-kw]
+  (let [result (.reviewCard sched card (get ratings rating-kw))]
+    {:card (.-card result)
+     :review-log (.-reviewLog result)}))
+
+(defn card->data [card]
+  {:due (.toIso8601String (.-due card))
+   :stability (.-stability card)
+   :difficulty (.-difficulty card)
+   :state (str (.-state card))})
+
+(defn due? [card-data now-iso]
+  (<= (compare (:due card-data) now-iso) 0))

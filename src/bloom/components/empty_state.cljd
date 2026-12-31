@@ -1,0 +1,11 @@
+(ns bloom.components.empty-state
+  (:require ["package:flutter/material.dart" :as m]
+            [bloom.ui.typography :as type]))
+(defn empty-state [{:keys [message]}]
+  (m/Center
+   .child (m/Padding
+           .padding (m/EdgeInsets.all 24)
+           .child (m/Column
+                   .mainAxisSize m/MainAxisSize.min
+                   .children [(type/display "🌱")
+                              (type/body (or message "Nothing here yet — plant something."))]))))

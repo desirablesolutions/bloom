@@ -1,0 +1,13 @@
+(ns bloom.runtime.fx
+  "Effect descriptions are data: [:fx/persist learner] [:fx/navigate route].
+   This namespace is the only place that performs them.")
+
+(defn run-effect! [ctx [fx-type payload]]
+  (case fx-type
+    :fx/log     (println "[bloom]" payload)
+    :fx/persist ((:persist! ctx) payload)
+    :fx/navigate ((:navigate! ctx) payload)
+    (println "[bloom] unknown effect" fx-type payload)))
+
+(defn run-effects! [ctx effects]
+  (doseq [fx effects] (run-effect! ctx fx)))

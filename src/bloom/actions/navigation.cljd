@@ -1,0 +1,5 @@
+(ns bloom.actions.navigation
+  "Intent constructors: pure data in, effect descriptions out.")
+(defn nav-deck [_runtime {:keys [deck-id]}]
+  {:effects [[:fx/navigate {:route/id :deck :params {:deck-id deck-id}}]]})
+(defn nav-home [_runtime _] {:effects [[:fx/navigate {:route/id :home}]]})

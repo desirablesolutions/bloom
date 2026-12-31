@@ -1,0 +1,13 @@
+(ns bloom.components.bloom-pill
+  (:require ["package:flutter/material.dart" :as m]))
+(def level-colors {:remember 0xFFFF8FAB :understand 0xFFFFB3C6 :apply 0xFFFFD6A5
+                   :analyze 0xFFB8E0D2 :evaluate 0xFFA2D2FF :create 0xFFCDB4DB})
+(defn bloom-pill [level]
+  (m/Container
+   .padding (m/EdgeInsets.symmetric :horizontal 14 :vertical 6)
+   .decoration (m/BoxDecoration
+                .color (m/Color. (get level-colors level 0xFFFF8FAB))
+                .borderRadius (m/BorderRadius.circular 999))
+   .child (m/Text (name level)
+                  .style (m/TextStyle .fontWeight m/FontWeight.w800
+                                      .color (m/Color. 0xFF3D2C3E)))))

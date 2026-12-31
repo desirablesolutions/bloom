@@ -1,0 +1,37 @@
+name: bloom
+description: "FrameNet + Bloom ontology learning app"
+publish_to: none
+version: 0.5.0+5
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  fsrs: ^2.0.0
+  archive: ^4.0.0
+  path_provider: ^2.1.5
+  shared_preferences: ^2.3.2
+  crypto: ^3.0.3
+  uuid: ^4.5.1
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.0
+  confetti: ^0.8.0
+  collection: ^1.19.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - resources/program/
+    - resources/packs/
+    - assets/images/
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Regular.ttf
+        - asset: assets/fonts/Nunito-Bold.ttf
+    - family: Baloo2
+      fonts:
+        - asset: assets/fonts/Baloo2-Bold.ttf

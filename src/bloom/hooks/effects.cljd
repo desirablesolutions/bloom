@@ -1,0 +1,3 @@
+(ns bloom.hooks.effects
+  (:require [re-dash.core :as rd]))
+(defn dispatch [event] (rd/dispatch event))

@@ -1,0 +1,10 @@
+{:pack/id :framenet-foundations
+ :pack/version 1
+ :title "FrameNet Foundations"
+ :subtitle "The ontology behind Bloom itself"
+ :emoji "🧠"
+ :theme {:accent "#FFD6A5" :surface "#FFF7FB"}
+ :frames
+ [{:id :commerce-buy :title "Commerce_buy" :path "frames/commerce-buy.edn" :sha256 "4bb9e4024184d0c662237e84264786bc704b82d8f4984ef38b7a33e527a37ef8"}
+  {:id :motion :title "Motion" :path "frames/motion.edn" :sha256 "eda579afe86cfbbbfa01ddc9424624ef46aabe4d38ec6a0bb0d21ba48ff85793"}]
+ :item-index "items.edn"}

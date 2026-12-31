@@ -1,0 +1,28 @@
+(ns bloom.components.study-card
+  (:require ["package:flutter/material.dart" :as m]
+            [bloom.ui.typography :as type]
+            [bloom.components.bloom-pill :as pill]))
+(defn study-card [{:keys [item revealed? on-reveal on-grade]}]
+  (m/Card
+   .child (m/Padding
+           .padding (m/EdgeInsets.all 24)
+           .child (m/Column
+                   .children [(pill/bloom-pill (:item/bloom item))
+                              (m/SizedBox .height 16)
+                              (type/title (:item/prompt item))
+                              (m/SizedBox .height 24)
+                              (if revealed?
+                                (m/Column
+                                 .children [(type/display (:item/answer item))
+                                            (m/SizedBox .height 24)
+                                            (m/Row
+                                             .mainAxisAlignment m/MainAxisAlignment.spaceEvenly
+                                             .children (mapv (fn [[label rating]]
+                                                               (m/FilledButton
+                                                                .onPressed #(on-grade rating)
+                                                                .child (m/Text label)))
+                                                             [["Again" :again] ["Hard" :hard]
+                                                              ["Good" :good] ["Easy" :easy]]))])
+                                (m/FilledButton
+                                 .onPressed on-reveal
+                                 .child (m/Text "Reveal")))]))))

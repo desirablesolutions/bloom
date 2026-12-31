@@ -1,0 +1,11 @@
+{:frame/id :politeness
+ :frame/title "Politeness"
+ :frame/deck :french-cafe
+ :frame/elements
+  [{:fe/id :hello :label "Hello" :target "Bonjour" :lexical-unit "bonjour"}
+   {:fe/id :goodbye :label "Goodbye" :target "Au revoir" :lexical-unit "au revoir"}
+   {:fe/id :sorry :label "Sorry" :target "Pardon" :lexical-unit "pardon"}
+   {:fe/id :yes :label "Yes" :target "Oui" :lexical-unit "oui"}]
+ :frame/items
+  [{:item/id :fr-3 :item/frame :politeness :item/bloom :remember :item/prompt "How do you say 'Hello' (daytime)?" :item/answer "Bonjour" :item/choices ["Bonsoir" "Bonjour" "Merci" "Pardon"]}
+   {:item/id :fr-4 :item/frame :politeness :item/bloom :understand :item/prompt "Someone bumps into you and says 'Pardon!' They mean…" :item/answer "Sorry" :item/choices ["Hello" "Thanks" "Sorry" "Goodbye"]}]}

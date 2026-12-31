@@ -1,0 +1,5 @@
+(ns bloom.screens.home
+  "Screens are pure renderers of their EDN descriptor (see program.edn).
+   No business logic, no direct data access."
+  (:require [bloom.pages.home-page :as page]))
+(defn screen [props] (page/page props))

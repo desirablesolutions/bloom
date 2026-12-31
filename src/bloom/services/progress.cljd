@@ -1,0 +1,18 @@
+(ns bloom.services.progress
+  (:require [bloom.types.bloom :as bloom]))
+(defn mastery-by-level [learner items]
+  (let [cards (:learner/cards learner)]
+    (into {}
+          (map (fn [level]
+                 (let [level-items (filter #(= level (:item/bloom %)) items)
+                       vals (keep #(get-in cards [(:item/id %) :bloom/mastery level]) level-items)]
+                   [level (if (seq vals) (/ (reduce + vals) (count vals)) 0.0)]))
+               bloom/levels))))
+(defn deck-progress [learner items]
+  (if (empty? items) 0.0
+      (/ (count (filter #(contains? (:learner/cards learner) (:item/id %)) items))
+         (count items))))
+(defn update-mastery [learner-card level correct?]
+  (update-in learner-card [:bloom/mastery level]
+             (fn [m] (let [m (or m 0.0)]
+                       (if correct? (+ m (* 0.25 (- 1.0 m))) (* m 0.7))))))

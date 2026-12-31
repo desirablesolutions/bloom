@@ -1,0 +1,44 @@
+(ns bloom.runtime.interpreter
+  "Data-first interpreter: EDN program descriptors in, screens/events out.
+   EDN is data, never code. No eval, anywhere, ever."
+  (:require [bloom.runtime.registry :as registry]
+            [bloom.schema.program :as program-schema]
+            [bloom.security.edn-safe :as safe]))
+
+(defn boot
+  "Validate the program, build the route table, return a runtime value."
+  [program ctx]
+  (let [{:keys [valid? errors]} (program-schema/validate program)]
+    (when-not valid?
+      (throw (ex-info "Invalid Bloom program" {:errors errors})))
+    {:program program
+     :ctx ctx
+     :routes (into {} (map (juxt :route/id identity)) (:routes program))}))
+
+(defn route-for [runtime route-id]
+  (get (:routes runtime) route-id (get (:routes runtime) :home)))
+
+(defn screen-descriptor [runtime route-id]
+  (let [route (route-for runtime route-id)]
+    (get-in runtime [:program :screens (:screen route)])))
+
+(defn render
+  "route descriptor -> screen descriptor -> component registry.
+   Unknown :ui/type renders empty-state; it never crashes."
+  [runtime route-id props]
+  (let [screen (screen-descriptor runtime route-id)]
+    (mapv (fn [node] (registry/render-node node props)) (:body screen))))
+
+(defn dispatch
+  "event -> controller -> service -> effects. Handlers are looked up in the
+   registry by :action/type; the descriptor itself carries no code."
+  [runtime event]
+  (let [handler (registry/action-handler (:action/type event))]
+    (if handler
+      (handler runtime event)
+      {:db (:db runtime) :effects [[:fx/log {:unknown-action event}]]})))
+
+(defn register! [] (registry/register!))
+
+(defn parse-program [edn-string]
+  (safe/parse-edn edn-string))
